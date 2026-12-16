@@ -1,0 +1,203 @@
+/* Per-page design identity. Colours are NOT changed: every value below reuses the page's own palette.
+   Each page gets its own shape language, framing and section markers. */
+
+/* INDEX — gold monolith: oversized outlined numerals */
+
+/* 01 — museum archive: sharp corners, framed "mat" cards, catalogue labels, double rules */
+body#research-1[data-theme=r1] .section-kicker{display:inline-block;padding:5px 14px;border:1px solid var(--rose);border-radius:0}
+body#research-1[data-theme=r1] .museum-section{border-top:5px double rgba(198,144,124,.45)}
+body#research-1[data-theme=r1] .section-heading h2{font-style:italic;letter-spacing:-.01em}
+body#research-1[data-theme=r1] .reference{border-left:3px solid var(--rose);border-radius:0}
+
+/* 02 — types & technologies: soft pills and rounded taxonomy cards with a purple spine */
+body[data-theme=r2] .section-index{display:inline-flex;align-items:center;padding:5px 16px;border:1px solid var(--sage);border-radius:999px;background:rgba(112,66,154,.28);color:var(--pale)}
+body[data-theme=r2] .tech-card,body[data-theme=r2] .cap-card,body[data-theme=r2] .timeline-card,
+body[data-theme=r2] .tech-fact,body[data-theme=r2] .compare-side,body[data-theme=r2] .conclusion-point{border-radius:24px;box-shadow:inset 0 4px 0 var(--sage)}
+body[data-theme=r2] .layer-button,body[data-theme=r2] .system-tab,body[data-theme=r2] .example-tab,body[data-theme=r2] .expand-button{border-radius:999px}
+body[data-theme=r2] .reference{border-radius:18px}
+body[data-theme=r2] .section-head h2{letter-spacing:-.035em}
+
+/* 03 — learning lab: tri-colour (violet / mint / coral) top rails, notebook-style dashed heads */
+body[data-theme=r3] .section-head{padding-bottom:20px;border-bottom:1px dashed var(--line)}
+body[data-theme=r3] .section-index{padding-left:12px;border-left:3px solid var(--mint)}
+body[data-theme=r3] .process-step,body[data-theme=r3] .learning-concept,body[data-theme=r3] .takeaway,
+body[data-theme=r3] .data-step,body[data-theme=r3] .prediction-column,body[data-theme=r3] .comparison__side,
+body[data-theme=r3] .reference{border-radius:10px;box-shadow:inset 0 3px 0 var(--violet)}
+body[data-theme=r3] .process-step:nth-child(3n+2),body[data-theme=r3] .learning-concept:nth-child(3n+2),
+body[data-theme=r3] .data-step:nth-child(3n+2),body[data-theme=r3] .prediction-column:nth-child(3n+2),body[data-theme=r3] .reference:nth-child(3n+2){box-shadow:inset 0 3px 0 var(--mint)}
+body[data-theme=r3] .process-step:nth-child(3n),body[data-theme=r3] .learning-concept:nth-child(3n),
+body[data-theme=r3] .data-step:nth-child(3n),body[data-theme=r3] .prediction-column:nth-child(3n),body[data-theme=r3] .reference:nth-child(3n){box-shadow:inset 0 3px 0 var(--coral)}
+
+/* 04 — observatory: ringed section numbers, glass panels, glowing hairlines */
+body[data-theme=r4] .definition-card,body[data-theme=r4] .reasoning-card,body[data-theme=r4] .callout,
+body[data-theme=r4] .limit-item,body[data-theme=r4] .flow-step{border:1px solid rgba(166,184,200,.3);border-radius:6px;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(166,184,200,.28),0 0 34px rgba(40,124,145,.14)}
+body[data-theme=r4] .section{border-top:1px solid var(--line)}
+body[data-theme=r4] .timeline-item{border-left:1px solid var(--teal);box-shadow:-6px 0 18px -8px var(--teal)}
+
+/* 05 — future paths: big capsule geometry and a warm glow on the open card */
+body[data-theme=r5] .research-card{border-radius:28px}
+body[data-theme=r5] .research-card.open{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),var(--shadow)}
+body[data-theme=r5] .card-number{border-radius:999px;width:44px;height:44px;flex-basis:44px}
+body[data-theme=r5] .data-item,body[data-theme=r5] .note,body[data-theme=r5] .ref{border-radius:18px}
+body[data-theme=r5] .meta-chip{border-radius:999px;padding-inline:15px}
+body[data-theme=r5] .section-heading h2::after{content:"";display:block;width:54px;height:4px;margin-top:10px;border-radius:999px;background:var(--teal)}
+body[data-theme=r2] .tech-card{overflow:hidden}
+
+/* ================= hero text entrance + canvas host ================= */
+@keyframes sx-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes sx-fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  body[data-theme=index] .hero__content>:not(.hero-art),body[data-theme=r1] .hero-grid>div:first-child>*,
+  body[data-theme=r2] .hero__grid>div:first-child>*,body[data-theme=r3] .hero__grid>div:first-child>*,
+  body[data-theme=r4] .hero-copy>*,body[data-theme=r5] .hero-copy>*{animation:sx-rise .9s cubic-bezier(.22,1,.36,1) both}
+  body[data-theme] [class*=hero] > *:nth-child(2){animation-delay:.1s}
+  body[data-theme] [class*=hero] > *:nth-child(3){animation-delay:.2s}
+  body[data-theme] [class*=hero] > *:nth-child(4){animation-delay:.3s}
+  body[data-theme] [class*=hero] > *:nth-child(5){animation-delay:.4s}
+  [data-fx]{animation:sx-fade 1.3s .25s cubic-bezier(.22,1,.36,1) both}
+}
+[data-fx]{position:relative;width:100%;min-height:340px}
+[data-fx]>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.sx-sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+body[data-theme=r1] .hero-art[data-fx],body[data-theme=r2] .hero-art[data-fx],body[data-theme=r3] .hero-art[data-fx],body[data-theme=r4] .hero-art[data-fx]{aspect-ratio:1.1/1;max-height:540px;border:0;background:none;box-shadow:none}
+/* ================= INDEX redesign: hero with constellation, expanding study panels, tidy team ================= */
+body[data-theme=index]{font-family:Inter,Arial,Helvetica,sans-serif}
+body[data-theme=index] h1,body[data-theme=index] h2,body[data-theme=index] h3{font-family:Sora,Inter,Arial,sans-serif}
+body[data-theme=index] h1{font-size:clamp(2.2rem,4.5vw,4.3rem);letter-spacing:-.04em;line-height:1.06}
+body[data-theme=index] .hero{min-height:0}
+body[data-theme=index] .hero__content{max-width:none;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:40px;align-items:center;padding-block:84px 96px}
+body[data-theme=index] .hero__content>:not(.hero-art){grid-column:1}
+body[data-theme=index] .hero-art{grid-column:2;grid-row:1/span 6;aspect-ratio:1.08/1;min-height:360px}
+@media(max-width:960px){body[data-theme=index] .hero__content{grid-template-columns:1fr}body[data-theme=index] .hero-art{grid-column:1;grid-row:auto;min-height:320px}}
+body[data-theme=index] .section-heading h2{font-size:clamp(1.9rem,3.4vw,3.1rem);letter-spacing:-.03em}
+
+body[data-theme=index] .research-list{display:flex;gap:12px;min-height:440px}
+body[data-theme=index] .research-item{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:26px 22px;border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(212,175,55,.05),transparent 45%),#070707;overflow:hidden;transition:flex .6s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s;grid-template-columns:none}
+body[data-theme=index] .research-item:hover{padding-inline:22px;background:linear-gradient(180deg,rgba(212,175,55,.08),transparent 45%),#090909}
+body[data-theme=index] .research-item.is-active{flex:3.6;border-color:var(--accent);background:linear-gradient(160deg,rgba(212,175,55,.15),#080808 62%)}
+body[data-theme=index] .research-item__number{position:absolute;top:16px;left:22px;font-family:Sora,sans-serif;font-size:3.2rem;font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1px var(--accent)}
+body[data-theme=index] .research-item__title{margin:0;font-size:.95rem;line-height:1.25;transition:font-size .4s}
+body[data-theme=index] .research-item.is-active .research-item__title{font-size:1.55rem}
+body[data-theme=index] .research-item__summary{margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s .1s;font-size:.9rem;line-height:1.7;color:#c3c2bc}
+body[data-theme=index] .research-item.is-active .research-item__summary{max-height:190px;opacity:1}
+body[data-theme=index] .research-item__arrow{position:absolute;top:18px;right:18px;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent);transition:background .25s,color .25s,transform .25s}
+body[data-theme=index] .research-item.is-active .research-item__arrow,body[data-theme=index] .research-item:hover .research-item__arrow{background:var(--accent);color:#000;transform:rotate(0)}
+@media(max-width:900px){
+  body[data-theme=index] .research-list{flex-direction:column;min-height:0}
+  body[data-theme=index] .research-item,body[data-theme=index] .research-item.is-active{flex:none;padding:74px 20px 22px}
+  body[data-theme=index] .research-item__title,body[data-theme=index] .research-item.is-active .research-item__title{font-size:1.2rem}
+  body[data-theme=index] .research-item__summary{max-height:none;opacity:1}
+}
+
+body[data-theme=index] .team-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+body[data-theme=index] .team-profile{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:0;height:auto;padding:26px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(212,175,55,.05),transparent 50%),#070707;text-align:center;transform:none;margin:0}
+body[data-theme=index] .team-profile__copy{display:flex;flex-direction:column;align-items:center;gap:10px}
+body[data-theme=index] .team-profile__bio{margin:0;line-height:1.7}
+body[data-theme=index] .team-profile__photo{align-self:center;flex:none}
+body[data-theme=index] .team-profile--no-photo{justify-content:center}
+body[data-theme=index] .team-profile--site-author{grid-column:1/-1;order:9;flex-direction:row;align-items:center;justify-content:flex-start;gap:44px;padding:34px 40px;border-color:var(--accent);background:linear-gradient(120deg,rgba(212,175,55,.14),#080808 60%);text-align:left}
+body[data-theme=index] .team-profile--site-author .team-profile__copy{align-items:flex-start}
+body[data-theme=index] .team-profile--site-author .team-profile__name{font-size:2rem}
+@media(max-width:1000px){body[data-theme=index] .team-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){body[data-theme=index] .team-list{grid-template-columns:1fr}body[data-theme=index] .team-profile--site-author{flex-direction:column;text-align:center;padding:28px 20px}body[data-theme=index] .team-profile--site-author .team-profile__copy{align-items:center}}
+body.js-ready[data-theme=index] .research-item:not(.in),body.js-ready[data-theme=index] .team-profile:not(.in),body.js-ready[data-theme=index] .section-heading:not(.in),body.js-ready[data-theme=index] .team-intro:not(.in){opacity:0;transform:translateY(22px)}
+body.js-ready[data-theme=index] .research-item.in,body.js-ready[data-theme=index] .team-profile.in,body.js-ready[data-theme=index] .section-heading.in,body.js-ready[data-theme=index] .team-intro.in{opacity:1;transform:none;transition:opacity .8s var(--d,0s),transform .8s var(--d,0s),flex .6s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s}
+
+/* ================= fonts: consistent rendering, balanced headings ================= */
+body[data-theme]{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body[data-theme] h1,body[data-theme] h2,body[data-theme] h3{text-wrap:balance}
+body[data-theme] p{text-wrap:pretty}
+body[data-theme=r5] .hero h1{letter-spacing:-.04em}
+body[data-theme=r4] h1{letter-spacing:-.045em}
+
+/* tweaks */
+body[data-theme=index] .team-profile__bio{max-width:none}
+body[data-theme=index] .team-profile--site-author .team-profile__bio{max-width:64ch}
+body[data-theme=index] .research-list{min-height:400px}
+
+/* ================= 05: hero with three clear paths + single-column click-to-open list ================= */
+body[data-theme=r5] .hero-visual{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;padding:10px 40px 10px 0}
+body[data-theme=r5] .hero-visual:before{width:min(30vw,330px);right:-30px;opacity:.7}
+body[data-theme=r5] .hero-visual:after{display:none}
+body[data-theme=r5] .path-card{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:20px 22px;border:1px solid rgba(236,208,236,.28);border-radius:20px;background:rgba(80,42,80,.82);color:#ECD0EC;text-decoration:none;box-shadow:0 14px 34px rgba(20,5,18,.25);transition:transform .3s,border-color .3s,background .3s}
+body[data-theme=r5] .path-card:nth-child(2){margin-left:34px}
+body[data-theme=r5] .path-card:nth-child(3){margin-left:68px}
+body[data-theme=r5] .path-card__n{flex:0 0 46px;height:46px;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;font:800 13px Manrope,sans-serif;color:var(--teal)}
+body[data-theme=r5] .path-card__t{flex:1}
+body[data-theme=r5] .path-card__t b{display:block;font-size:18px;letter-spacing:-.3px}
+body[data-theme=r5] .path-card__t small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+body[data-theme=r5] .path-card__go{font-size:18px;color:var(--teal);transition:transform .3s}
+body[data-theme=r5] .path-card:hover,body[data-theme=r5] .path-card.is-lit{transform:translateX(8px);border-color:var(--teal);background:rgba(126,42,83,.7)}
+body[data-theme=r5] .path-card:hover .path-card__go,body[data-theme=r5] .path-card.is-lit .path-card__go{transform:translateY(4px)}
+body[data-theme=r5] .path-card.is-lit .path-card__n{background:var(--teal);color:#461D3A}
+@media(max-width:760px){body[data-theme=r5] .hero-visual{padding:6px 22px 8px}body[data-theme=r5] .path-card:nth-child(n){margin-left:0}}
+body[data-theme=r5] .cards{grid-template-columns:1fr;gap:12px}
+body[data-theme=r5] .research-card{border-radius:22px;border-left:4px solid transparent}
+body[data-theme=r5] .research-card.open{border-left-color:var(--teal);border-color:var(--teal)}
+body[data-theme=r5] .card-toggle{padding:20px 24px}
+body[data-theme=r5] .card-title strong{font-size:17px}
+body[data-theme=r5] .card-body{padding:6px 30px 28px;font-size:14.5px;line-height:1.85}
+body[data-theme=r5] .cards-tools{display:flex;gap:8px}
+body[data-theme=r5] .cards-tools button{padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:transparent;color:#ECD0EC;font:700 11px Manrope,sans-serif;cursor:pointer;transition:all .25s}
+body[data-theme=r5] .cards-tools button:hover{background:var(--teal);border-color:var(--teal);color:#461D3A}
+
+/* ================= index: team names in a thin, elegant face ================= */
+body[data-theme=index] .team-profile__name{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-weight:300;font-size:2.15rem;letter-spacing:.05em;line-height:1.1;color:var(--text,#f4f0e5)}
+body[data-theme=index] .team-profile__name::after{content:"";display:block;width:44px;height:1px;margin:13px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+body[data-theme=index] .team-profile--site-author .team-profile__name{font-size:3rem;letter-spacing:.06em}
+body[data-theme=index] .team-profile--site-author .team-profile__name::after{margin-left:0;width:70px;background:linear-gradient(90deg,var(--accent),transparent)}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) .team-profile__name{font-size:1.85rem;letter-spacing:.03em}
+
+/* ================= 01: gallery of eight real photographs ================= */
+body#research-1[data-theme=r1] .gallery-grid{grid-template-columns:repeat(4,1fr)}
+body#research-1[data-theme=r1] .gallery-photo img{height:170px}
+@media(max-width:900px){body#research-1[data-theme=r1] .gallery-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ================= index: team = one featured card + four tidy name cards, joined-up script names ================= */
+body[data-theme=index] .team-profile__name{font-family:"Pinyon Script","Snell Roundhand","Segoe Script","Brush Script MT",Georgia,serif;font-weight:400;font-size:2.7rem;letter-spacing:.01em;line-height:1.15;color:var(--accent)}
+body[data-theme=index] .team-profile__name::after{content:"";display:block;width:56px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) .team-profile__name{font-size:2.3rem;letter-spacing:.01em}
+body[data-theme=index] .team-profile--site-author .team-profile__name{font-size:3.8rem}
+body[data-theme=index] .team-profile--site-author .team-profile__name::after{margin-left:0;width:90px}
+body[data-theme=index] .team-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body[data-theme=index] .team-profile:not(.team-profile--site-author){position:relative;justify-content:flex-start;gap:14px;padding:34px 20px 28px;min-height:250px;overflow:hidden}
+body[data-theme=index] .team-profile:not(.team-profile--site-author)::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) .team-profile__copy{gap:12px;flex:1;justify-content:flex-start}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) .team-profile__role{order:-1;padding:5px 13px;border:1px solid var(--line);border-radius:999px;font-size:.62rem;letter-spacing:.16em}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) .team-profile__bio{font-size:.86rem;color:#bdb9ad}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) a{margin-top:auto}
+
+/* ================= footer: names and research titles share the same rows ================= */
+.sx-footer__col:nth-child(2) .sx-footer__list,.sx-footer__col:nth-child(3) .sx-footer__list{grid-auto-rows:3.6rem;gap:10px}
+.sx-footer__col:nth-child(2) .sx-footer__list li,.sx-footer__col:nth-child(3) .sx-footer__list li{min-height:0;height:3.6rem;display:flex;align-items:center}
+.sx-footer__col:nth-child(2) .sx-footer__list li{font-family:"Pinyon Script","Snell Roundhand","Segoe Script","Brush Script MT",Georgia,serif;font-weight:400;font-size:1.55rem;letter-spacing:.01em;color:var(--sx-hi)}
+.sx-footer__col:nth-child(3) .sx-footer__list li{font-size:.86rem;line-height:1.4}
+@media(max-width:620px){.sx-footer__col:nth-child(2) .sx-footer__list,.sx-footer__col:nth-child(3) .sx-footer__list{grid-auto-rows:auto}.sx-footer__col:nth-child(3) .sx-footer__list li{height:auto;min-height:0;display:block;padding-bottom:4px}}
+
+/* ================= 04: calmer chapter headings, tighter rhythm, dot rail ================= */
+body[data-theme=r4] .section{padding:84px 0}
+body[data-theme=r4] .section-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:start;margin-bottom:38px;padding-bottom:34px;border-bottom:1px solid var(--line)}
+body[data-theme=r4] .chap-num{font:800 clamp(3.6rem,7vw,6.2rem)/.9 var(--heading);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--teal);opacity:.85;min-width:1.3em}
+body[data-theme=r4] .section-head h2{margin:14px 0 0;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.1;max-width:780px}
+body[data-theme=r4] .section-head p{max-width:720px;font-size:1rem;line-height:1.85}
+body[data-theme=r4] .section-head .section-number{margin-top:4px;font-size:.66rem}
+@media(max-width:700px){body[data-theme=r4] .section{padding:60px 0}body[data-theme=r4] .section-head{grid-template-columns:1fr;gap:6px}body[data-theme=r4] .chap-num{font-size:3.2rem}}
+body[data-theme=r4] .rail{position:fixed;right:18px;top:50%;z-index:70;display:flex;flex-direction:column;gap:12px;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .35s}
+body[data-theme=r4] .rail.is-on{opacity:1;pointer-events:auto}
+body[data-theme=r4] .rail a{position:relative;display:block;width:11px;height:11px;border:1px solid var(--silver);border-radius:50%;background:transparent;transition:all .25s}
+body[data-theme=r4] .rail a:hover,body[data-theme=r4] .rail a.is-current{background:var(--teal);border-color:var(--teal);box-shadow:0 0 12px var(--teal);transform:scale(1.25)}
+body[data-theme=r4] .rail a::after{content:attr(data-label);position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(5,9,15,.94);color:var(--silver);font:500 .66rem var(--mono);white-space:nowrap;opacity:0;pointer-events:none;transition:all .2s}
+body[data-theme=r4] .rail a:hover::after,body[data-theme=r4] .rail a:focus-visible::after{opacity:1;transform:translateY(-50%)}
+@media(max-width:1100px){body[data-theme=r4] .rail{display:none}}
+
+/* ================= index: team heading, order (4 students, then Mayar) and a glass shine that plays once ================= */
+body[data-theme=index] .team-intro{display:block;max-width:760px;margin:0 auto 56px;text-align:center}
+body[data-theme=index] .team-intro .section-kicker{display:inline-block;padding:7px 18px;border:1px solid var(--line);border-radius:999px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+body[data-theme=index] .team-intro h2{margin:20px 0 14px;font-size:clamp(2.1rem,4.2vw,3.6rem);letter-spacing:-.035em}
+body[data-theme=index] .team-intro p{max-width:none;margin:0 auto;font-size:1.08rem;color:#c3c0b5}
+body[data-theme=index] .team-intro::after{content:"";display:block;width:140px;height:1px;margin:30px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+body[data-theme=index] .team-profile:not(.team-profile--site-author) .team-profile__name{font-size:clamp(1.7rem,2.2vw,2.3rem);white-space:nowrap}
+body[data-theme=index] .team-profile{position:relative;overflow:hidden;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.35)}
+body[data-theme=index] .team-profile::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-70%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),rgba(243,216,137,.14),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
+@keyframes sx-glass{0%{left:-70%;opacity:0}12%{opacity:1}100%{left:140%;opacity:0}}
+@media(prefers-reduced-motion:no-preference){body.js-ready[data-theme=index] .team-profile.in::after{animation:sx-glass 1.7s calc(.3s + var(--d,0s)) ease-out 1 both}}

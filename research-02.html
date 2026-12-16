@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="An interactive guide to the types and technologies of artificial intelligence.">
+  <title>Types &amp; Technologies of AI — Research 02</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #050505;
+      --gold: #B8860B;
+      --gold-light: #D7B85B;
+      --forest: #39204F;
+      --forest-2: #70429A;
+      --sage: #9A6BC2;
+      --sage-light: #BD83E8;
+      --pale: #E0C9F4;
+      --mist: #F0E8F8;
+      --white: #F5F5EF;
+      --muted: #A7ACA3;
+      --line: rgba(220,226,208,.16);
+      --surface: #0C110E;
+      --surface-2: #101914;
+      --content: 1180px;
+      --heading: "Space Grotesk", "Segoe UI", sans-serif;
+      --body: "Inter", "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font: 16px/1.7 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: var(--gold); color: var(--black); }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .wrap,
+    .topbar__inner,
+    .progress__inner {
+      width: min(var(--content), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .reading-progress {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      height: 3px;
+      background: rgba(245,245,239,.08);
+    }
+
+    .reading-progress__bar {
+      width: 0;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    /* Shared project navigation keeps the black-and-gold identity. */
+    .topbar {
+      position: sticky;
+      z-index: 30;
+      top: 3px;
+      border-bottom: 1px solid rgba(245,245,239,.12);
+      background: rgba(5,5,5,.95);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar__inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font: 600 .78rem var(--heading);
+      letter-spacing: .07em;
+      text-decoration: none;
+    }
+
+    .brand__mark {
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(184,134,11,.4);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav a {
+      display: grid;
+      min-width: 38px;
+      height: 38px;
+      place-items: center;
+      padding-inline: 8px;
+      border: 1px solid rgba(245,245,239,.14);
+      border-radius: 999px;
+      color: #AAA9A1;
+      font: 600 .66rem var(--heading);
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .nav a:first-child { min-width: 58px; }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      border-color: var(--gold);
+      background: rgba(184,134,11,.09);
+      color: var(--gold-light);
+    }
+
+    .progress {
+      border-bottom: 1px solid rgba(245,245,239,.1);
+      background: #080908;
+    }
+
+    .progress__inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .progress__label {
+      color: #92958E;
+      font-size: .64rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .journey {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0;
+    }
+
+    .journey a,
+    .journey span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #777A73;
+      font-size: .65rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .journey a:not(:last-child)::after,
+    .journey span:not(:last-child)::after {
+      content: "";
+      width: clamp(10px,2.4vw,36px);
+      height: 1px;
+      margin-inline: 7px;
+      background: var(--line);
+    }
+
+    .journey [aria-current="step"] { color: var(--gold-light); }
+
+    .journey__number {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font: 500 .63rem var(--mono);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--heading);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+
+    p { margin-top: 0; }
+
+    .hero {
+      position: relative;
+      min-height: min(790px, calc(100svh - 128px));
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 75% 48%, rgba(112,66,154,.25), transparent 40%),
+        linear-gradient(115deg, #07110C 0%, #0B1D13 52%, #07120D 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(154,107,194,.13);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 580px;
+      height: 580px;
+      right: -200px;
+      top: -190px;
+      box-shadow: 0 0 0 55px rgba(154,107,194,.025),
+                  0 0 0 110px rgba(154,107,194,.02);
+    }
+
+    .hero::after {
+      width: 410px;
+      height: 410px;
+      left: -260px;
+      bottom: -240px;
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 30px;
+      padding-block: 74px 96px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sage-light);
+      font: 600 .68rem var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin-top: 22px;
+      font-size: clamp(3rem, 6.7vw, 6.2rem);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span { color: var(--sage-light); }
+
+    .hero__subtitle {
+      margin: 23px 0 0;
+      color: var(--pale);
+      font: 500 clamp(1.05rem,2vw,1.35rem) var(--heading);
+    }
+
+    .hero__intro {
+      max-width: 570px;
+      margin: 12px 0 0;
+      color: #D9CBE5;
+      font-size: .94rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 17px;
+      border: 1px solid var(--sage-light);
+      border-radius: 2px;
+      background: var(--sage-light);
+      color: #07110C;
+      font: 700 .77rem var(--heading);
+      letter-spacing: .04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: transparent;
+      color: var(--mist);
+    }
+
+    .button:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .text-link {
+      color: #B6C2B5;
+      font-size: .77rem;
+      text-decoration-color: rgba(189,131,232,.5);
+      text-underline-offset: 4px;
+    }
+
+    .text-link:hover { color: var(--mist); }
+
+    .hero-art {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 1 / .88;
+      justify-self: end;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .hero-art .orbit {
+      fill: none;
+      stroke: rgba(189,131,232,.23);
+      stroke-width: 1;
+      transform-origin: 270px 225px;
+      animation: orbit 36s linear infinite;
+    }
+
+    .hero-art .orbit:nth-child(2) {
+      animation-direction: reverse;
+      animation-duration: 47s;
+    }
+
+    .hero-art .brain-line {
+      fill: none;
+      stroke: rgba(199,215,189,.64);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-art .brain-detail {
+      fill: none;
+      stroke: rgba(189,131,232,.45);
+      stroke-width: 1.1;
+    }
+
+    .hero-art .network-line {
+      fill: none;
+      stroke: rgba(154,107,194,.34);
+      stroke-width: 1.1;
+    }
+
+    .hero-art .node {
+      fill: #10251A;
+      stroke: var(--sage-light);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 6px rgba(189,131,232,.65));
+    }
+
+    .hero-art .spark {
+      fill: var(--mist);
+      filter: drop-shadow(0 0 7px var(--sage-light));
+    }
+
+    .hero-art__caption {
+      position: absolute;
+      right: 3%;
+      bottom: 1%;
+      color: #C8A8E4;
+      font: .61rem var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      color: #C8A8E4;
+      font: .6rem var(--mono);
+      letter-spacing: .13em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue span {
+      width: 1px;
+      height: 24px;
+      display: block;
+      margin: 6px auto 0;
+      background: var(--sage-light);
+      animation: cue 2s ease-in-out infinite;
+    }
+
+    .section {
+      padding-block: clamp(70px,9vw,120px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section--compact { padding-block: clamp(58px,7vw,86px); }
+
+    .section--tint {
+      background:
+        radial-gradient(ellipse at 90% 15%, rgba(112,66,154,.12), transparent 42%),
+        #080D0A;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 112px minmax(0,1fr);
+      gap: 22px;
+      margin-bottom: 39px;
+    }
+
+    .section-index {
+      padding-top: 8px;
+      color: var(--sage-light);
+      font: 500 .68rem var(--mono);
+      letter-spacing: .06em;
+    }
+
+    .section-head h2 {
+      max-width: 900px;
+      font-size: clamp(2rem,4.6vw,4rem);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .accent { color: var(--sage-light); }
+    .mono { font-family: var(--mono); }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .cap-card {
+      position: relative;
+      min-height: 345px;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(189,131,232,.28);
+      background: linear-gradient(145deg, rgba(189,131,232,.13), rgba(57,32,79,.18));
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .cap-card:nth-child(2) {
+      background: linear-gradient(145deg, rgba(154,107,194,.21), rgba(57,32,79,.28));
+    }
+
+    .cap-card:nth-child(3) {
+      border-color: rgba(189,131,232,.4);
+      background: linear-gradient(145deg, #124C36, #07140D);
+    }
+
+    .cap-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--sage-light);
+    }
+
+    .cap-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cap-card__number {
+      color: var(--sage-light);
+      font: .73rem var(--mono);
+    }
+
+    .cap-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(199,215,189,.4);
+      border-radius: 50%;
+      color: var(--pale);
+    }
+
+    .cap-icon svg { width: 27px; height: 27px; }
+
+    .cap-card h3 {
+      margin-top: 24px;
+      font-size: 1.55rem;
+    }
+
+    .cap-card p {
+      margin: 12px 0 0;
+      color: #C3D0C2;
+      font-size: .83rem;
+    }
+
+    .cap-card__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 22px;
+      color: var(--mist);
+      font: .65rem var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .cap-card__status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      box-shadow: 0 0 10px rgba(189,131,232,.7);
+    }
+
+    .expand-button {
+      width: 100%;
+      margin-top: 17px;
+      padding: 10px 12px;
+      border: 1px solid rgba(220,226,208,.25);
+      background: rgba(5,5,5,.2);
+      color: var(--mist);
+      font: 600 .73rem var(--heading);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .expand-button:hover,
+    .expand-button[aria-expanded="true"] {
+      border-color: var(--sage-light);
+      background: rgba(189,131,232,.1);
+    }
+
+    .cap-extra {
+      display: none;
+      margin-top: 12px;
+      padding: 13px;
+      border-left: 2px solid var(--sage-light);
+      background: rgba(5,5,5,.24);
+      color: #E5D9EF;
+      font-size: .77rem;
+    }
+
+    .cap-extra.is-open { display: block; }
+
+    .system-tabs,
+    .example-tabs {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .system-tab,
+    .example-tab {
+      min-height: 88px;
+      padding: 17px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .system-tab + .system-tab,
+    .example-tab + .example-tab { border-left: 1px solid var(--line); }
+
+    .system-tab:hover,
+    .system-tab[aria-pressed="true"],
+    .example-tab:hover,
+    .example-tab[aria-pressed="true"] {
+      background: rgba(189,131,232,.08);
+      color: var(--mist);
+      box-shadow: inset 0 2px var(--sage-light);
+    }
+
+    .system-tab small,
+    .example-tab small {
+      display: block;
+      color: var(--sage-light);
+      font: .63rem var(--mono);
+    }
+
+    .system-tab strong,
+    .example-tab strong {
+      display: block;
+      margin-top: 7px;
+      font: 600 .9rem var(--heading);
+    }
+
+    .system-detail,
+    .example-detail {
+      min-height: 160px;
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      align-items: center;
+      gap: 25px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: #0A100C;
+    }
+
+    .system-detail h3,
+    .example-detail h3 {
+      color: var(--sage-light);
+      font-size: 1.35rem;
+    }
+
+    .system-detail p,
+    .example-detail p {
+      margin: 8px 0 0;
+      color: #D9CBE5;
+      font-size: .85rem;
+    }
+
+    .detail-visual {
+      min-height: 100px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border: 1px dashed rgba(189,131,232,.35);
+      color: var(--pale);
+      font: 600 .8rem var(--mono);
+      text-align: center;
+    }
+
+    .detail-visual small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font: .7rem var(--body);
+    }
+
+    .network-layout {
+      display: grid;
+      grid-template-columns: minmax(0,1.4fr) minmax(220px,.6fr);
+      align-items: center;
+      gap: 24px;
+      margin-top: 34px;
+    }
+
+    .network-frame {
+      padding: 12px;
+      border: 1px solid rgba(154,107,194,.3);
+      background: radial-gradient(ellipse at center, rgba(112,66,154,.15), transparent 70%);
+    }
+
+    .network-frame svg { display: block; width: 100%; height: auto; }
+
+    .network-link {
+      stroke: rgba(189,131,232,.28);
+      stroke-width: 1.2;
+      stroke-dasharray: 6 10;
+      animation: flow 8s linear infinite;
+    }
+
+    .network-node {
+      fill: #0A140D;
+      stroke: var(--sage-light);
+      stroke-width: 2;
+    }
+
+    .network-node.is-active {
+      fill: var(--sage-light);
+      filter: drop-shadow(0 0 7px rgba(189,131,232,.8));
+      animation: breathe 2.2s ease-in-out infinite;
+    }
+
+    .network-pulse {
+      fill: var(--mist);
+      filter: drop-shadow(0 0 5px var(--sage-light));
+    }
+
+    .network-label {
+      fill: #C7D7BD;
+      font: 11px var(--mono);
+      letter-spacing: .05em;
+    }
+
+    .layer-controls { display: grid; gap: 8px; }
+
+    .layer-button {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .layer-button:hover,
+    .layer-button[aria-pressed="true"] {
+      border-color: var(--sage-light);
+      background: rgba(189,131,232,.08);
+      color: var(--mist);
+    }
+
+    .layer-button strong {
+      display: block;
+      font: 600 .82rem var(--heading);
+    }
+
+    .layer-button span {
+      color: var(--muted);
+      font-size: .68rem;
+    }
+
+    .layer-detail {
+      min-height: 122px;
+      padding: 15px;
+      border-left: 2px solid var(--sage-light);
+      background: var(--surface);
+    }
+
+    .layer-detail h3 {
+      color: var(--sage-light);
+      font-size: 1rem;
+    }
+
+    .layer-detail p {
+      margin: 6px 0 0;
+      color: #D9CBE5;
+      font-size: .76rem;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 13px 16px;
+      border-left: 2px solid var(--sage);
+      background: rgba(112,66,154,.12);
+      color: #E1D4EC;
+      font-size: .78rem;
+    }
+
+    .compare-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-block: 1px solid var(--line);
+    }
+
+    .compare-side {
+      min-height: 330px;
+      padding: clamp(22px,4vw,40px);
+    }
+
+    .compare-side + .compare-side {
+      border-left: 1px solid var(--line);
+    }
+
+    .compare-side--traditional {
+      background: linear-gradient(145deg, rgba(189,131,232,.12), transparent 75%);
+    }
+
+    .compare-side--generative {
+      background: linear-gradient(145deg, rgba(57,32,79,.48), rgba(5,5,5,.12));
+    }
+
+    .compare-tag {
+      color: var(--sage-light);
+      font: .64rem var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .compare-side h3 {
+      margin-top: 10px;
+      font-size: 1.7rem;
+    }
+
+    .compare-side--generative h3 { color: var(--pale); }
+
+    .compare-side > p {
+      color: #D9CBE5;
+      font-size: .83rem;
+    }
+
+    .focus-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 19px;
+    }
+
+    .focus-list span {
+      padding: 6px 9px;
+      border: 1px solid rgba(189,131,232,.26);
+      color: #E5D9EF;
+      font-size: .69rem;
+    }
+
+    .example-tabs { margin-top: 28px; }
+    .example-tabs .example-tab { min-height: 75px; }
+
+    .example-detail {
+      min-height: 130px;
+      grid-template-columns: 180px 1fr;
+    }
+
+    .example-detail h3 { font-size: 1.05rem; }
+
+    .hierarchy-note {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 10px;
+    }
+
+    .tech-card {
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 17px;
+      border: 1px solid rgba(189,131,232,.23);
+      background: linear-gradient(145deg, rgba(112,66,154,.15), rgba(5,5,5,.25));
+      text-align: left;
+      cursor: pointer;
+      transition: .22s ease;
+    }
+
+    .tech-card:hover,
+    .tech-card[aria-pressed="true"] {
+      transform: translateY(-3px);
+      border-color: var(--sage-light);
+      background: rgba(112,66,154,.28);
+    }
+
+    .tech-card__top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tech-card__num {
+      color: var(--sage-light);
+      font: .64rem var(--mono);
+    }
+
+    .tech-icon {
+      width: 38px;
+      height: 38px;
+      color: var(--pale);
+    }
+
+    .tech-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tech-card strong {
+      margin-top: 17px;
+      font: 600 .87rem/1.35 var(--heading);
+    }
+
+    .tech-card small {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: .68rem;
+    }
+
+    .tech-detail {
+      margin-top: 14px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--sage-light);
+      background: var(--surface);
+    }
+
+    .tech-detail__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .tech-detail h3 {
+      color: var(--sage-light);
+      font-size: 1.4rem;
+    }
+
+    .tech-detail__label {
+      color: var(--sage-light);
+      font: .62rem var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .tech-facts {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px 25px;
+    }
+
+    .tech-fact {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tech-fact strong {
+      display: block;
+      color: var(--pale);
+      font: 600 .74rem var(--heading);
+    }
+
+    .tech-fact p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .77rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      scrollbar-color: var(--sage) #0A100C;
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 790px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      padding: 14px 15px;
+      background: var(--forest);
+      color: var(--mist);
+      font: 600 .7rem var(--mono);
+      letter-spacing: .03em;
+    }
+
+    .comparison-table td {
+      padding: 15px;
+      border-top: 1px solid rgba(189,131,232,.13);
+      color: #D9CBE5;
+      font-size: .76rem;
+      vertical-align: top;
+    }
+
+    .comparison-table tbody tr:nth-child(even) { background: #0B120D; }
+    .comparison-table tbody tr:nth-child(odd) { background: #080D0A; }
+    .comparison-table tbody tr:hover { background: rgba(112,66,154,.24); }
+    .comparison-table td:first-child {
+      color: var(--sage-light);
+      font: 600 .78rem var(--heading);
+    }
+
+    .hierarchy {
+      max-width: 880px;
+      margin-inline: auto;
+      padding: 17px;
+      border: 1px solid rgba(189,131,232,.28);
+      background: #080D0A;
+    }
+
+    .hierarchy-layer {
+      width: 100%;
+      display: block;
+      padding: 17px;
+      border: 1px solid rgba(189,131,232,.34);
+      background: rgba(112,66,154,.1);
+      color: var(--mist);
+      text-align: left;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .hierarchy-layer:hover,
+    .hierarchy-layer[aria-pressed="true"] {
+      border-color: var(--sage-light);
+      background: rgba(112,66,154,.25);
+      box-shadow: 0 0 18px rgba(112,66,154,.12);
+    }
+
+    .hierarchy-layer strong {
+      display: block;
+      font: 600 .85rem var(--heading);
+    }
+
+    .hierarchy-layer small {
+      color: var(--sage-light);
+      font: .6rem var(--mono);
+    }
+
+    .hierarchy-inner {
+      margin: 12px 0 0 22px;
+      padding-left: 12px;
+      border-left: 1px solid rgba(189,131,232,.35);
+    }
+
+    .hierarchy-inner .hierarchy-inner { margin-left: 17px; }
+
+    .hierarchy-detail {
+      min-height: 90px;
+      margin-top: 17px;
+      padding: 16px;
+      border-left: 2px solid var(--sage-light);
+      background: var(--surface);
+      color: #D9CBE5;
+      font-size: .8rem;
+    }
+
+    .hierarchy-detail strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--sage-light);
+      font-family: var(--heading);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      right: 5%;
+      left: 5%;
+      height: 1px;
+      background: rgba(189,131,232,.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-top: 51px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .timeline-item.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      z-index: 1;
+      top: 11px;
+      left: 17px;
+      width: 19px;
+      height: 19px;
+      border: 2px solid var(--sage-light);
+      border-radius: 50%;
+      background: var(--black);
+      box-shadow: 0 0 13px rgba(189,131,232,.3);
+    }
+
+    .timeline-card {
+      min-height: 195px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(112,66,154,.16), rgba(5,5,5,.2));
+    }
+
+    .timeline-card small {
+      color: var(--sage-light);
+      font: .61rem var(--mono);
+      text-transform: uppercase;
+    }
+
+    .timeline-card h3 {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .timeline-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .73rem;
+    }
+
+    .conclusion-panel {
+      padding: clamp(23px,5vw,48px);
+      border: 1px solid rgba(189,131,232,.28);
+      background:
+        radial-gradient(ellipse at 95% 0%, rgba(112,66,154,.28), transparent 50%),
+        linear-gradient(135deg, #0B1710, #080C09);
+    }
+
+    .conclusion-panel > p {
+      max-width: 920px;
+      margin: 0;
+      color: #D5DED3;
+      font: 500 clamp(1.35rem,3vw,2.35rem)/1.4 var(--heading);
+    }
+
+    .conclusion-points {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 0;
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .conclusion-point {
+      padding: 17px 13px 0 0;
+    }
+
+    .conclusion-point + .conclusion-point {
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+
+    .conclusion-point span {
+      color: var(--sage-light);
+      font: .62rem var(--mono);
+    }
+
+    .conclusion-point strong {
+      display: block;
+      margin-top: 7px;
+      font: 600 .75rem var(--heading);
+    }
+
+    .conclusion-point p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .69rem;
+    }
+
+    .final-statement {
+      max-width: 900px;
+      margin: 30px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--pale);
+      font-size: .9rem;
+    }
+
+    .references {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .reference {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .reference__number {
+      color: var(--sage-light);
+      font: 600 .72rem var(--mono);
+    }
+
+    .reference p {
+      margin: 0;
+      color: #D9CBE5;
+      font-size: .78rem;
+      overflow-wrap: anywhere;
+    }
+
+    .reference a {
+      color: var(--mist);
+      text-decoration-color: rgba(189,131,232,.5);
+      text-underline-offset: 3px;
+    }
+
+    .reference a:hover { color: var(--sage-light); }
+
+    .project-footer {
+  padding-block: 22px;
+  border-top: 1px solid rgba(184,134,11,.28);
+  background: #080808;
+  color: #AAA9A1;
+  font-size: .72rem;
+}
+
+.project-footer__inner {
+  justify-content: space-between;
+}
+
+.project-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.project-footer__links a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.project-footer__links a:hover,
+.project-footer__links a[aria-current="page"] {
+  color: var(--white);
+}
+
+.page-footer {
+  border-top: 1px solid var(--line);
+  background: #050807;
+}
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal-ready.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+
+    /* Stable text layout for interactive panels: content can grow without collisions. */
+    .system-detail > *, .example-detail > *, .tech-detail__head > *, .tech-fact { min-width: 0; }
+    .system-detail h3, .example-detail h3, .tech-detail h3,
+    .system-detail p, .example-detail p, .tech-fact p {
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.65;
+    }
+    .example-detail { align-items: start; }
+    .tech-detail__head { flex-wrap: wrap; align-items: center; }
+    .tech-detail__label { max-width: 100%; white-space: normal; }
+    .tech-card__image {
+      display: block;
+      width: 100%;
+      height: 82px;
+      margin-top: 15px;
+      object-fit: contain;
+      object-position: left center;
+      filter: drop-shadow(0 0 12px rgba(189,131,232,.16));
+    }
+    .tech-card strong { margin-top: 12px; }
+    .tech-card { min-width: 0; }
+    .tech-fact p { margin: 6px 0 0; }
+    @media (max-width: 640px) {
+      .tech-card__image { height: 72px; }
+      .tech-detail { padding: 17px; }
+      .tech-detail__head { gap: 8px; }
+      .example-detail { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    }
+
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes cue {
+      0%,100% { transform: scaleY(.35); opacity: .4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    @keyframes breathe { 50% { transform: scale(1.12); } }
+
+    @media (max-width: 900px) {
+      .hero__grid { grid-template-columns: 1fr .8fr; gap: 16px; }
+      .tech-grid { grid-template-columns: repeat(3,1fr); }
+      .timeline { grid-template-columns: repeat(3,1fr); row-gap: 22px; }
+      .timeline::before { display: none; }
+      .timeline-item { padding-top: 0; }
+      .timeline-dot { display: none; }
+      .conclusion-points { grid-template-columns: repeat(3,1fr); row-gap: 18px; }
+      .conclusion-point:nth-child(4) { padding-left: 0; border-left: 0; }
+    }
+
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 145px; }
+
+      .wrap,
+      .topbar__inner,
+      .progress__inner {
+        width: min(var(--content), calc(100% - 30px));
+      }
+
+      .topbar__inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+        padding-block: 9px;
+      }
+
+      .brand { font-size: .73rem; }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .nav a {
+        min-width: 31px;
+        height: 32px;
+        padding-inline: 5px;
+        font-size: .6rem;
+      }
+
+      .nav a:first-child { min-width: 48px; }
+
+      .progress__inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding-block: 10px;
+      }
+
+      .journey { width: 100%; justify-content: space-between; }
+
+      .journey a,
+      .journey span { gap: 4px; font-size: 0; }
+
+      .journey a:not(:last-child)::after,
+      .journey span:not(:last-child)::after {
+        width: clamp(8px,4vw,18px);
+        margin-inline: 3px;
+      }
+
+      .journey__number {
+        width: 22px;
+        height: 22px;
+        font-size: .58rem;
+      }
+
+      .hero { min-height: auto; }
+
+      .hero__grid {
+        grid-template-columns: 1fr;
+        padding-block: 56px 76px;
+      }
+
+      .hero h1 { font-size: clamp(2.7rem,13vw,4.4rem); }
+
+      .hero-art {
+        width: min(100%,390px);
+        justify-self: center;
+        margin-top: 8px;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-bottom: 28px;
+      }
+
+      .section-index { padding-top: 0; }
+
+      .capability-grid { grid-template-columns: 1fr; }
+      .cap-card { min-height: 290px; }
+
+      .system-tabs,
+      .example-tabs { grid-template-columns: 1fr; }
+
+      .system-tab + .system-tab,
+      .example-tab + .example-tab {
+        border-left: 0;
+      }
+
+      .system-tab,
+      .example-tab { min-height: 66px; }
+
+      .system-detail,
+      .example-detail {
+        grid-template-columns: 1fr;
+        padding: 19px;
+      }
+
+      .network-layout { grid-template-columns: 1fr; }
+      .network-frame { padding: 5px; }
+
+      .compare-split { grid-template-columns: 1fr; }
+
+      .compare-side { min-height: auto; }
+
+      .compare-side + .compare-side {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .tech-grid { grid-template-columns: repeat(2,1fr); }
+
+      .tech-card {
+        min-height: 170px;
+        padding: 13px;
+      }
+
+      .tech-facts { grid-template-columns: 1fr; }
+
+      .timeline { grid-template-columns: 1fr; }
+
+      .timeline-card { min-height: auto; }
+
+      .conclusion-points { grid-template-columns: 1fr 1fr; }
+
+      .conclusion-point:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .conclusion-point:nth-child(4) {
+        padding-left: 14px;
+        border-left: 1px solid var(--line);
+      }
+
+      .footer__inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal-ready,
+      .timeline-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<style>
+/* Shared project header — common across all research pages */
+.project-header{width:100%;border-bottom:1px solid rgba(216,180,90,.28);background:#050505;color:#f5f5ef;position:relative;z-index:50}
+.project-header *{box-sizing:border-box}
+.project-header__inner{width:min(1380px,calc(100% - 32px));min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-inline:auto}
+.project-header__brand{display:flex;flex:0 0 auto;align-items:center;gap:11px;text-decoration:none}
+.project-header__logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid #d8b45a;color:#f3d889;font:700 1rem Arial,sans-serif;letter-spacing:-.08em;text-decoration:none}
+.project-header__name{color:#f5f5ef;font:700 .9rem Arial,sans-serif;white-space:nowrap}
+.project-header__nav{display:flex;align-items:stretch;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+.project-header__nav a{position:relative;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 10px;color:#c3c0b5;text-align:center;text-decoration:none;font-family:Arial,sans-serif;transition:color .2s ease,text-shadow .2s ease}
+.project-header__nav a::after{content:"";position:absolute;right:10px;bottom:1px;left:10px;height:2px;background:#d8b45a;box-shadow:0 0 10px rgba(216,180,90,.45);transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+.project-header__nav a:hover,.project-header__nav a:focus-visible,.project-header__nav a[aria-current="page"]{color:#f3d889;text-shadow:0 0 10px rgba(216,180,90,.3)}
+.project-header__nav a:hover::after,.project-header__nav a:focus-visible::after,.project-header__nav a[aria-current="page"]::after{transform:scaleX(1)}
+.project-header__number{display:none}
+.project-header__link-title{max-width:175px;font-size:.7rem;line-height:1.25}
+.project-header__nav a:focus-visible,.project-header__logo:focus-visible{outline:2px solid #f3d889;outline-offset:3px}
+@media(max-width:1050px){.project-header__inner{align-items:flex-start;flex-direction:column;gap:8px;padding-block:10px}.project-header__nav{width:100%;justify-content:space-between}.project-header__nav a{flex:1 1 145px}}
+@media(max-width:600px){.project-header__inner{width:calc(100% - 24px)}.project-header__name{font-size:.84rem}.project-header__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.project-header__nav a{min-height:48px;padding:5px}.project-header__link-title{font-size:.67rem}.project-header__nav a::after{right:8px;left:8px}}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-header.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/identity.css">
+</head>
+
+<body data-theme="r2">
+<a id="top-of-page"></a>
+<header class="sx-header">
+  <div class="sx-header__inner">
+    <a class="sx-brand" href="index.html" aria-label="AI Evolution &amp; Limits — back to Home"><img src="assets/img/logo-header.png" alt="AI Evolution &amp; Limits logo" width="72" height="48"></a>
+    <button class="sx-burger" type="button" aria-expanded="false" aria-controls="sx-nav" aria-label="Open menu"><span></span></button>
+    <nav class="sx-nav" id="sx-nav" aria-label="Main project pages"><a href="index.html" title="Home"><span>Home</span></a><a href="research-01.html" title="The Evolution of Artificial Intelligence"><span>Evolution of AI</span></a><a href="research-02.html" title="Types and Technologies of Artificial Intelligence" aria-current="page"><span>Types &amp; Technologies</span></a><a href="research-03.html" title="How Artificial Intelligence Learns"><span>How AI Works</span></a><a href="research-04.html" title="Does Artificial Intelligence Truly Understand?"><span>Does AI Understand?</span></a><a href="research-05.html" title="Future Capabilities and Limits of Artificial Intelligence"><span>Future &amp; Limits</span></a></nav>
+  </div>
+</header>
+
+  <div class="reading-progress" aria-label="Page reading progress">
+    <div class="reading-progress__bar" id="readingBar"></div>
+  </div>
+
+<main id="top">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <div class="eyebrow">Research / 02 · Artificial Intelligence</div>
+          <h1 id="hero-title">Types &amp; <span>Technologies</span> of Artificial Intelligence</h1>
+          <p class="hero__subtitle">Beyond Intelligence. Into Technology.</p>
+          <p class="hero__intro">
+            Discover how artificial intelligence is classified, how its systems work,
+            and what technologies power modern AI.
+          </p>
+          <div class="hero__actions">
+            <a class="button" href="#capabilities">Explore the research <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#references">View research references</a>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Original illustration of an AI brain connected to glowing neural nodes">
+          <svg viewBox="0 0 540 470" aria-hidden="true">
+            <ellipse class="orbit" cx="270" cy="225" rx="225" ry="155" transform="rotate(-24 270 225)"/>
+            <ellipse class="orbit" cx="270" cy="225" rx="183" ry="125" transform="rotate(32 270 225)"/>
+
+            <g class="network-line">
+              <path d="M56 126 145 171 207 131 270 104 339 144 403 119 483 165"/>
+              <path d="M56 126 123 278 184 317 266 344 346 310 420 274 483 165"/>
+              <path d="M56 126 145 171 184 317"/>
+              <path d="M145 171 270 104 346 310"/>
+              <path d="M207 131 266 344 403 119"/>
+              <path d="M339 144 420 274 483 165"/>
+              <path d="M123 278 207 131 339 144 420 274"/>
+            </g>
+
+            <g transform="translate(165 113)">
+              <path class="brain-line" d="M105 34c-16-24-54-20-62 7-22-3-37 14-32 35-18 15-13 43 7 51-4 23 14 39 36 35 13 24 47 20 57-2 17 2 31-11 30-28 17-11 17-36 0-48 5-23-12-43-36-42z"/>
+              <path class="brain-line" d="M105 34v124M67 43c8 11 8 21 3 31M37 76c13-2 23 5 26 15M36 112c13-5 24-1 30 10M57 151c8-9 19-11 31-7M125 49c-12 8-15 19-11 31M149 76c-12-1-21 7-24 18M149 113c-13-5-23-1-29 10M130 151c-9-9-18-11-27-7"/>
+              <path class="brain-detail" d="M58 54c11 1 17 8 18 18M42 96c9 0 15 5 17 13M74 130c9-4 18-3 25 4M132 59c-8 3-12 9-12 17M142 96c-8 0-13 5-15 13M127 133c-8-4-15-3-22 2"/>
+            </g>
+
+            <circle class="node" cx="56" cy="126" r="7"/>
+            <circle class="node" cx="145" cy="171" r="6"/>
+            <circle class="node" cx="207" cy="131" r="6"/>
+            <circle class="node" cx="270" cy="104" r="7"/>
+            <circle class="node" cx="339" cy="144" r="6"/>
+            <circle class="node" cx="403" cy="119" r="7"/>
+            <circle class="node" cx="483" cy="165" r="7"/>
+            <circle class="node" cx="123" cy="278" r="7"/>
+            <circle class="node" cx="184" cy="317" r="6"/>
+            <circle class="node" cx="266" cy="344" r="7"/>
+            <circle class="node" cx="346" cy="310" r="6"/>
+            <circle class="node" cx="420" cy="274" r="7"/>
+
+            <circle class="spark" r="3">
+              <animateMotion dur="5s" repeatCount="indefinite" path="M56 126 L145 171 L207 131 L270 104 L339 144 L403 119 L483 165"/>
+            </circle>
+            <circle class="spark" r="3">
+              <animateMotion dur="6s" begin="-2s" repeatCount="indefinite" path="M56 126 L123 278 L184 317 L266 344 L346 310 L420 274 L483 165"/>
+            </circle>
+          </svg>
+          <span class="hero-art__caption">Signals · Patterns · Intelligent systems</span>
+        </div>
+      </div>
+      <div class="scroll-cue">Scroll to explore <span></span></div>
+    </section>
+
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">01 / CAPABILITY</span>
+          <div>
+            <h2 id="capabilities-title">Three levels of artificial intelligence</h2>
+            <p>
+              These labels describe the range of abilities a system is designed or imagined to have.
+              Select a card to reveal more detail.
+            </p>
+          </div>
+        </header>
+
+        <div class="capability-grid">
+          <article class="cap-card">
+            <div class="cap-card__top">
+              <span class="cap-card__number">01 / NARROW AI</span>
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="5" y="6" width="22" height="20" rx="3"/>
+                  <path d="M10 12h12M10 17h7M10 22h3"/>
+                  <circle cx="23" cy="22" r="2"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Narrow AI <small>(Weak AI)</small></h3>
+            <p>Designed to perform a defined task. It may work very effectively within its task, but does not have general human-like understanding.</p>
+            <span class="cap-card__status">Exists today · Task-specific</span>
+            <button class="expand-button" type="button" aria-expanded="false" aria-controls="cap-extra-narrow">Explore details +</button>
+            <div class="cap-extra" id="cap-extra-narrow">
+              Examples include voice assistants, face recognition, recommendation systems used by Netflix or YouTube, and translation programs.
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-card__top">
+              <span class="cap-card__number">02 / AGI</span>
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="16" cy="16" r="11"/>
+                  <path d="M10 17c2-5 10-5 12 0M12 12h.1M20 12h.1M13 21h6"/>
+                  <path d="M16 2v3M16 27v3M2 16h3M27 16h3"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Artificial General Intelligence</h3>
+            <p>A proposed system that could learn and understand a broad range of tasks, and transfer knowledge between different fields.</p>
+            <span class="cap-card__status">Theoretical · Not achieved</span>
+            <button class="expand-button" type="button" aria-expanded="false" aria-controls="cap-extra-agi">Explore details +</button>
+            <div class="cap-extra" id="cap-extra-agi">
+              AGI remains a theoretical concept. This description is a goal or proposal, not a claim about a currently available system.
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-card__top">
+              <span class="cap-card__number">03 / ASI</span>
+              <span class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M16 3 19 11 28 8 24 16 29 22 20 22 16 30 12 22 3 22 8 16 4 8 13 11z"/>
+                  <circle cx="16" cy="17" r="3"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Artificial Super Intelligence</h3>
+            <p>A hypothetical intelligence that would surpass human capabilities across fields, potentially including creativity and social decision-making.</p>
+            <span class="cap-card__status">Hypothetical · Raises ethical questions</span>
+            <button class="expand-button" type="button" aria-expanded="false" aria-controls="cap-extra-asi">Explore details +</button>
+            <div class="cap-extra" id="cap-extra-asi">
+              ASI does not exist. It is a speculative concept that raises philosophical, social, and ethical questions about powerful future systems.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="how-it-works" aria-labelledby="systems-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">02 / HOW AI WORKS</span>
+          <div>
+            <h2 id="systems-title">Inside the AI system</h2>
+            <p>
+              AI systems can be built with explicit rules or use data-driven learning approaches.
+              Explore the three approaches and compare how they work.
+            </p>
+          </div>
+        </header>
+
+        <div class="system-tabs" role="group" aria-label="Choose an AI approach">
+          <button class="system-tab" type="button" data-system="rules" aria-pressed="true">
+            <small>01 / EXPLICIT LOGIC</small><strong>Rule-Based Systems</strong>
+          </button>
+          <button class="system-tab" type="button" data-system="ml" aria-pressed="false">
+            <small>02 / LEARN FROM DATA</small><strong>Machine Learning</strong>
+          </button>
+          <button class="system-tab" type="button" data-system="deep" aria-pressed="false">
+            <small>03 / MULTI-LAYER MODELS</small><strong>Deep Learning</strong>
+          </button>
+        </div>
+
+        <div class="system-detail" id="systemDetail" aria-live="polite">
+          <div>
+            <h3 id="systemTitle">Rule-Based Systems</h3>
+            <p id="systemText">People write explicit IF–THEN rules. The rules are easy to inspect, but the system does not learn from new data and may fail when it encounters a case the rules do not cover.</p>
+          </div>
+          <div class="detail-visual" id="systemVisual">
+            IF condition → THEN action
+            <small>Example: an older customer-service program or a simple alert system.</small>
+          </div>
+        </div>
+
+        <div class="note">
+          Machine Learning is a branch of Artificial Intelligence. Deep Learning is a branch of Machine Learning and uses artificial neural networks with multiple layers.
+        </div>
+
+        <div class="network-layout">
+          <div class="network-frame">
+            <svg viewBox="0 0 700 340" role="img" aria-labelledby="network-title network-description">
+              <title id="network-title">Interactive neural network illustration</title>
+              <desc id="network-description">Input nodes connect through two hidden layers to output nodes. Moving particles illustrate information flow.</desc>
+              <g id="networkLinks"></g>
+              <g id="networkPulses"></g>
+              <g id="networkNodes"></g>
+              <text class="network-label" x="75" y="318" text-anchor="middle">INPUT LAYER</text>
+              <text class="network-label" x="260" y="318" text-anchor="middle">HIDDEN LAYER 1</text>
+              <text class="network-label" x="440" y="318" text-anchor="middle">HIDDEN LAYER 2</text>
+              <text class="network-label" x="620" y="318" text-anchor="middle">OUTPUT LAYER</text>
+            </svg>
+          </div>
+
+          <div class="layer-controls" role="group" aria-label="Explore neural-network layers">
+            <button class="layer-button" type="button" data-layer="input" aria-pressed="true">
+              <strong>Input layer</strong><span>Receives information</span>
+            </button>
+            <button class="layer-button" type="button" data-layer="hidden" aria-pressed="false">
+              <strong>Hidden layers</strong><span>Process and identify patterns</span>
+            </button>
+            <button class="layer-button" type="button" data-layer="output" aria-pressed="false">
+              <strong>Output layer</strong><span>Produces a result</span>
+            </button>
+            <div class="layer-detail" id="layerDetail" aria-live="polite">
+              <h3>Input layer</h3>
+              <p>Receives data such as image pixels, words, or measurements.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">
+          Artificial Neural Networks are the foundation of Deep Learning in this research. Their input, hidden, and output layers process information to identify patterns.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="traditional-generative" aria-labelledby="comparison-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">03 / ANALYSIS &amp; CREATION</span>
+          <div>
+            <h2 id="comparison-title">From analysis to creation</h2>
+            <p>
+              Traditional AI generally analyzes existing information to classify or predict.
+              Generative AI creates new content in response to a prompt or other input.
+            </p>
+          </div>
+        </header>
+
+        <div class="compare-split">
+          <article class="compare-side compare-side--traditional">
+            <span class="compare-tag">ANALYZE · CLASSIFY · PREDICT</span>
+            <h3>Traditional AI</h3>
+            <p>Works with existing data to identify categories, detect patterns, or estimate an outcome.</p>
+            <div class="focus-list">
+              <span>Analysis</span><span>Classification</span><span>Prediction</span><span>Existing data</span>
+            </div>
+          </article>
+
+          <article class="compare-side compare-side--generative">
+            <span class="compare-tag">GENERATE · TRANSFORM · CREATE</span>
+            <h3>Generative AI</h3>
+            <p>Produces new content such as text, images, audio, or video based on learned patterns and user input.</p>
+            <div class="focus-list">
+              <span>New text</span><span>Images</span><span>Audio</span><span>Video</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="example-tabs" role="group" aria-label="Compare AI examples">
+          <button class="example-tab" type="button" data-example="email" aria-pressed="true">
+            <small>EXAMPLE 01</small><strong>Email</strong>
+          </button>
+          <button class="example-tab" type="button" data-example="image" aria-pressed="false">
+            <small>EXAMPLE 02</small><strong>Image</strong>
+          </button>
+          <button class="example-tab" type="button" data-example="writing" aria-pressed="false">
+            <small>EXAMPLE 03</small><strong>Writing &amp; music</strong>
+          </button>
+        </div>
+
+        <div class="example-detail" id="exampleDetail" aria-live="polite">
+          <h3 id="exampleTitle">Email example</h3>
+          <p id="exampleText">Traditional AI can classify an email as spam or not spam. Generative AI can draft a new email in response to a prompt.</p>
+        </div>
+
+        <div class="note">
+          <strong>The connection:</strong> Modern Generative AI relies heavily on Deep Learning. Transformer-based architectures are a key technology behind many modern language models.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="technologies" aria-labelledby="technologies-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">04 / TECHNOLOGY LAB</span>
+          <div>
+            <h2 id="technologies-title">Key technologies powering modern AI</h2>
+            <p>Select any technology card to open its details: what it is, how it works, the data it uses, the results it produces, and where it is used.</p>
+          </div>
+        </header>
+
+        <div class="tech-grid" role="group" aria-label="Select an AI technology">
+          <button class="tech-card" type="button" data-tech="nlp" aria-pressed="true">
+            <span class="tech-card__top">
+              <span class="tech-card__num">01 / LANGUAGE</span>
+              
+            <img class="tech-card__image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNCRDgzRTgiIHN0cm9rZS13aWR0aD0iMiI+PHBhdGggZD0iTTI4IDM1aDExMmExMiAxMiAwIDAgMSAxMiAxMnY0MmExMiAxMiAwIDAgMS0xMiAxMkg4MmwtMjUgMThWMTAxSDQwYTEyIDEyIDAgMCAxLTEyLTEyeiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTU1IDU4aDY4TTU1IDc1aDQ4TTE3OCA0NWgxMDR2NjRIMTc4eiIgb3BhY2l0eT0iLjYiLz48cGF0aCBkPSJNMTk0IDY0aDcyTTE5NCA4MGg1NU0xOTQgOTZoNDAiLz48cGF0aCBkPSJNMTUzIDcwaDI1bS04LTggOCA4LTggOCIvPjwvZz48ZyBmaWxsPSIjRTBDOUY0Ij48Y2lyY2xlIGN4PSIyNDYiIGN5PSIyNiIgcj0iNCIvPjxjaXJjbGUgY3g9IjI3MiIgY3k9IjEyNiIgcj0iMyIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMTI4IiByPSIzIi8+PC9nPjwvc3ZnPg==" alt="Language processing visualization" loading="lazy">
+            <span class="tech-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M6 8h28v20H19l-8 6v-6H6z"/><path d="M12 15h16M12 20h11"/></svg>
+              </span>
+            </span>
+            <strong>Natural Language Processing</strong>
+            <small>NLP · Human language</small>
+          </button>
+
+          <button class="tech-card" type="button" data-tech="vision" aria-pressed="false">
+            <span class="tech-card__top">
+              <span class="tech-card__num">02 / VISION</span>
+              
+            <img class="tech-card__image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNCRDgzRTgiIHN0cm9rZS13aWR0aD0iMiI+PHBhdGggZD0iTTI1IDc1czM0LTQzIDgyLTQzIDgyIDQzIDgyIDQzLTM0IDQzLTgyIDQzUzI1IDc1IDI1IDc1eiIvPjxjaXJjbGUgY3g9IjEwNyIgY3k9Ijc1IiByPSIyNSIvPjxjaXJjbGUgY3g9IjEwNyIgY3k9Ijc1IiByPSI5Ii8+PHBhdGggZD0iTTIyMCAyNWg3MHYxMDBoLTcweiIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTIzMSAxMDFsMTgtMjIgMTMgMTMgMTMtMzAgOCAzOXoiLz48cGF0aCBkPSJNMjExIDM4aC0xMHYtMTBtODkgMHYxMG0wIDc0djEwaC0xMG0tNzkgMHYtMTAiIG9wYWNpdHk9Ii44Ii8+PC9nPjxnIGZpbGw9IiNFMEM5RjQiPjxjaXJjbGUgY3g9IjEwNyIgY3k9Ijc1IiByPSIzIi8+PGNpcmNsZSBjeD0iMjQ1IiBjeT0iNDUiIHI9IjMiLz48Y2lyY2xlIGN4PSIyNzUiIGN5PSI0NSIgcj0iMyIvPjwvZz48L3N2Zz4=" alt="Computer vision visualization" loading="lazy">
+            <span class="tech-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z"/><circle cx="20" cy="20" r="5"/><path d="M20 3v3M20 34v3M3 20h3M34 20h3"/></svg>
+              </span>
+            </span>
+            <strong>Computer Vision</strong>
+            <small>Images · Video</small>
+          </button>
+
+          <button class="tech-card" type="button" data-tech="speech" aria-pressed="false">
+            <span class="tech-card__top">
+              <span class="tech-card__num">03 / AUDIO</span>
+              
+            <img class="tech-card__image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNCRDgzRTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMzIgNTR2NDJNNDggNDB2NzBNNjQgNTh2MzZNODAgMjV2MTA1TTk2IDQ4djU0TTExMiA2MnYyOE0xMjggMzh2NzQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE3MCA3NWgxMTUiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNyIgb3BhY2l0eT0iLjUiLz48cmVjdCB4PSIxOTQiIHk9IjI4IiB3aWR0aD0iOTQiIGhlaWdodD0iOTQiIHJ4PSIxOCIvPjxwYXRoIGQ9Ik0yNDAgNDlhMTMgMTMgMCAwIDAtMTMgMTN2MTNhMTMgMTMgMCAwIDAgMjYgMFY2MmExMyAxMyAwIDAgMC0xMy0xM3pNMjE1IDc3djNhMjUgMjUgMCAwIDAgNTAgMHYtM00yNDAgMTA1djkiLz48L2c+PGcgZmlsbD0iI0UwQzlGNCI+PGNpcmNsZSBjeD0iODAiIGN5PSIyNSIgcj0iNCIvPjxjaXJjbGUgY3g9IjI0MCIgY3k9IjI1IiByPSIzIi8+PC9nPjwvc3ZnPg==" alt="Speech recognition visualization" loading="lazy">
+            <span class="tech-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M20 5a5 5 0 0 0-5 5v10a5 5 0 0 0 10 0V10a5 5 0 0 0-5-5z"/><path d="M9 19v1a11 11 0 0 0 22 0v-1M20 31v5M14 36h12"/></svg>
+              </span>
+            </span>
+            <strong>Speech Recognition</strong>
+            <small>Voice · Spoken commands</small>
+          </button>
+
+          <button class="tech-card" type="button" data-tech="llm" aria-pressed="false">
+            <span class="tech-card__top">
+              <span class="tech-card__num">04 / LANGUAGE MODEL</span>
+              
+            <img class="tech-card__image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNCRDgzRTgiIHN0cm9rZS13aWR0aD0iMiI+PHJlY3QgeD0iMzQiIHk9IjIwIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExMCIgcng9IjEyIi8+PHBhdGggZD0iTTU0IDQ3aDc2TTU0IDY2aDU5TTU0IDg1aDY4TTU0IDEwNGg0MyIvPjxyZWN0IHg9IjE4OCIgeT0iMzQiIHdpZHRoPSI5OCIgaGVpZ2h0PSI4MiIgcng9IjEyIiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0yMDcgNThoNTlNMjA3IDc2aDQ1TTIwNyA5NGg1MiIvPjxwYXRoIGQ9Ik0xNTAgNzVoMzhtLTEwLTggMTAgOC0xMCA4Ii8+PC9nPjxnIGZpbGw9IiNFMEM5RjQiPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjIwIiByPSI0Ii8+PGNpcmNsZSBjeD0iMjg2IiBjeT0iMjIiIHI9IjMiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIxMzAiIHI9IjMiLz48L2c+PC9zdmc+" alt="Large language model visualization" loading="lazy">
+            <span class="tech-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="26" rx="3"/><path d="M11 14h18M11 20h12M11 26h15"/></svg>
+              </span>
+            </span>
+            <strong>Large Language Models</strong>
+            <small>LLMs · Text systems</small>
+          </button>
+
+          <button class="tech-card" type="button" data-tech="transformers" aria-pressed="false">
+            <span class="tech-card__top">
+              <span class="tech-card__num">05 / ARCHITECTURE</span>
+              
+            <img class="tech-card__image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTUwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNCRDgzRTgiIHN0cm9rZS13aWR0aD0iMiI+PHBhdGggZD0iTTQ4IDc1TDEwOCAzNSAxNzAgNzUgMjMwIDM1IDI3OCA3NU00OCA3NWw2MCA0MCA2Mi00MCA2MCA0MCA0OC00ME0xMDggMzV2ODBNMTcwIDM1djgwTTIzMCAzNXY4MCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTI4IDYyaDQwdjI2SDI4ek05MCAyMmgzNnYyNkg5MHpNMTUxIDYyaDM4djI2aC0zOHpNMjEyIDIyaDM2djI2aC0zNnpNMjU4IDYyaDQwdjI2aC00MHoiLz48cGF0aCBkPSJNMTA4IDExNWgzNnYyMGgtMzZ6TTIxMiAxMTVoMzZ2MjBoLTM2eiIgb3BhY2l0eT0iLjciLz48L2c+PGcgZmlsbD0iI0UwQzlGNCIgc3Ryb2tlPSIjQkQ4M0U4IiBzdHJva2Utd2lkdGg9IjEuNSI+PGNpcmNsZSBjeD0iNDgiIGN5PSI3NSIgcj0iNSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9IjM1IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iNzUiIHI9IjUiLz48Y2lyY2xlIGN4PSIyMzAiIGN5PSIzNSIgcj0iNSIvPjxjaXJjbGUgY3g9IjI3OCIgY3k9Ijc1IiByPSI1Ii8+PC9nPjwvc3ZnPg==" alt="Transformer architecture visualization" loading="lazy">
+            <span class="tech-icon" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><circle cx="8" cy="20" r="3"/><circle cx="20" cy="9" r="3"/><circle cx="20" cy="31" r="3"/><circle cx="32" cy="15" r="3"/><circle cx="32" cy="26" r="3"/><path d="m11 18 6-7m0 18-6-7m12-11 6 3m-6 15 6-3M11 20h18"/></svg>
+              </span>
+            </span>
+            <strong>Transformers</strong>
+            <small>Attention · Context</small>
+          </button>
+        </div>
+
+        <article class="tech-detail" id="techDetail" aria-live="polite">
+          <div class="tech-detail__head">
+            <h3 id="techTitle">Natural Language Processing (NLP)</h3>
+            <span class="tech-detail__label">Selected technology</span>
+          </div>
+          <div class="tech-facts">
+            <div class="tech-fact"><strong>What is it?</strong><p id="techWhat">A field of AI focused on enabling computers to work with human language.</p></div>
+            <div class="tech-fact"><strong>How does it work?</strong><p id="techHow">Language-processing methods identify and analyze patterns in text or speech.</p></div>
+            <div class="tech-fact"><strong>What data does it use?</strong><p id="techData">Written text and, in some systems, transcribed or spoken language.</p></div>
+            <div class="tech-fact"><strong>What results does it produce?</strong><p id="techResults">Language-related outputs such as classifications, summaries, or translations.</p></div>
+            <div class="tech-fact"><strong>Where is it used?</strong><p id="techUses">Translation, summarization, and sentiment analysis.</p></div>
+            <div class="tech-fact"><strong>Examples / context</strong><p id="techExamples">Language tools and applications that process human communication.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="comparison" aria-labelledby="table-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">05 / QUICK REFERENCE</span>
+          <div>
+            <h2 id="table-title">Comparing AI technologies</h2>
+            <p>A practical comparison of the five technologies covered in this research. On smaller screens, scroll horizontally to read the complete table.</p>
+          </div>
+        </header>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable comparison table">
+          <div class="sx-scroll"><table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Technology</th>
+                <th scope="col">Main Task</th>
+                <th scope="col">Data Used</th>
+                <th scope="col">Results Produced</th>
+                <th scope="col">Application Fields</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NLP</td>
+                <td>Understand and process human language.</td>
+                <td>Text and language data; sometimes speech transcripts.</td>
+                <td>Classifications, summaries, translations, or sentiment labels.</td>
+                <td>Translation, summarization, sentiment analysis.</td>
+              </tr>
+              <tr>
+                <td>Computer Vision</td>
+                <td>Analyze and interpret visual information.</td>
+                <td>Images and video frames.</td>
+                <td>Labels, detected objects, or other visual analysis results.</td>
+                <td>Face recognition, self-driving cars, medical X-ray analysis.</td>
+              </tr>
+              <tr>
+                <td>Speech Recognition</td>
+                <td>Convert speech to text and recognize voice commands.</td>
+                <td>Audio recordings and speech signals.</td>
+                <td>Transcribed words or recognized commands.</td>
+                <td>Voice assistants such as Siri and Alexa; voice-to-text.</td>
+              </tr>
+              <tr>
+                <td>LLMs</td>
+                <td>Understand and generate language.</td>
+                <td>Very large text datasets used during training.</td>
+                <td>Generated or transformed language responses.</td>
+                <td>Chatbots and language-generation applications.</td>
+              </tr>
+              <tr>
+                <td>Transformers</td>
+                <td>Process sequences and model relationships between words and context.</td>
+                <td>Sequences such as tokens in text; the input depends on the system.</td>
+                <td>Context-aware representations used by downstream models.</td>
+                <td>Modern LLMs and other sequence-processing systems.</td>
+              </tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="hierarchy" aria-labelledby="hierarchy-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">06 / RELATIONSHIPS</span>
+          <div>
+            <h2 id="hierarchy-title">Understanding the AI hierarchy</h2>
+            <p>Select a layer to explore the relationship between the concepts.</p>
+          </div>
+        </header>
+
+        <p class="hierarchy-note">
+          Simplified educational visualization: Generative AI is an area of AI applications that heavily uses Deep Learning, but this diagram does not claim that every generative system must use Deep Learning.
+        </p>
+
+        <div class="hierarchy">
+          <button class="hierarchy-layer" type="button" data-hierarchy="ai" aria-pressed="true">
+            <small>THE BROADEST FIELD</small><strong>Artificial Intelligence</strong>
+          </button>
+          <div class="hierarchy-inner">
+            <button class="hierarchy-layer" type="button" data-hierarchy="ml" aria-pressed="false">
+              <small>BRANCH OF AI</small><strong>Machine Learning</strong>
+            </button>
+            <div class="hierarchy-inner">
+              <button class="hierarchy-layer" type="button" data-hierarchy="deep" aria-pressed="false">
+                <small>BRANCH OF MACHINE LEARNING</small><strong>Deep Learning</strong>
+              </button>
+              <div class="hierarchy-inner">
+                <button class="hierarchy-layer" type="button" data-hierarchy="gen" aria-pressed="false">
+                  <small>AI APPLICATION AREA · OFTEN DEEP-LEARNING-BASED</small><strong>Generative AI</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="hierarchy-detail" id="hierarchyDetail" aria-live="polite">
+            <strong>Artificial Intelligence</strong>
+            The broad field of creating computer systems that perform tasks associated with intelligent behavior.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evolution" aria-labelledby="evolution-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">07 / EVOLUTION</span>
+          <div>
+            <h2 id="evolution-title">The evolution of artificial intelligence</h2>
+            <p>This conceptual timeline shows a progression of approaches. It intentionally avoids assigning dates not established in the research material.</p>
+          </div>
+        </header>
+
+        <div class="timeline" aria-label="AI technology evolution timeline">
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <small>01 / Explicit instructions</small>
+              <h3>Rule-Based Systems</h3>
+              <p>Systems follow human-written rules to respond to defined conditions.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <small>02 / Learn from examples</small>
+              <h3>Machine Learning</h3>
+              <p>Algorithms learn patterns from data and use a model to make predictions.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <small>03 / Neural networks</small>
+              <h3>Deep Learning</h3>
+              <p>Multi-layer neural networks process complex data such as images, audio, and text.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <small>04 / Attention &amp; context</small>
+              <h3>Transformers</h3>
+              <p>An architecture introduced in the 2017 paper “Attention Is All You Need.”</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <small>05 / Content generation</small>
+              <h3>Modern Generative AI</h3>
+              <p>Systems use learned patterns to produce content such as text, images, audio, or video.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="conclusion" aria-labelledby="conclusion-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">08 / CONCLUSION</span>
+          <div><h2 id="conclusion-title">Why do we need different AI technologies?</h2></div>
+        </header>
+
+        <div class="conclusion-panel">
+          <p>Different problems need different tools. No single AI technology is suited to every task.</p>
+
+          <div class="conclusion-points">
+            <article class="conclusion-point">
+              <span>01</span><strong>Choose for the task</strong>
+              <p>The problem determines which technology is appropriate.</p>
+            </article>
+            <article class="conclusion-point">
+              <span>02</span><strong>Classify images</strong>
+              <p>Computer Vision analyzes visual information.</p>
+            </article>
+            <article class="conclusion-point">
+              <span>03</span><strong>Process speech</strong>
+              <p>Speech technologies work with spoken language and audio.</p>
+            </article>
+            <article class="conclusion-point">
+              <span>04</span><strong>Generate articles</strong>
+              <p>Generative AI can create text from prompts.</p>
+            </article>
+            <article class="conclusion-point">
+              <span>05</span><strong>Combine capabilities</strong>
+              <p>Modern systems build on multiple technologies and approaches.</p>
+            </article>
+          </div>
+
+          <p class="final-statement">
+            Artificial Intelligence continues to evolve toward more flexible and capable systems.
+            Understanding its types and technologies is an important step toward using it correctly and responsibly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--compact" id="references" aria-labelledby="references-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-index">09 / SOURCES</span>
+          <div>
+            <h2 id="references-title">Research references</h2>
+            <p>Selected references requested for this research section. Links are included where an official or publisher source is available.</p>
+          </div>
+        </header>
+
+        <ol class="references">
+          <li class="reference">
+            <span class="reference__number">[1]</span>
+            <p>Russell, S. &amp; Norvig, P. <em>Artificial Intelligence: A Modern Approach.</em> Publisher information and edition were not specified in the supplied research prompt.</p>
+          </li>
+          <li class="reference">
+            <span class="reference__number">[2]</span>
+            <p>Vaswani, A. et al. (2017). <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need</a>.</p>
+          </li>
+          <li class="reference">
+            <span class="reference__number">[3]</span>
+            <p>Goodfellow, I., Bengio, Y. &amp; Courville, A. <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer"><em>Deep Learning.</em> MIT Press.</a></p>
+          </li>
+          <li class="reference">
+            <span class="reference__number">[4]</span>
+            <p>IBM. <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">What is Artificial Intelligence?</a></p>
+          </li>
+          <li class="reference">
+            <span class="reference__number">[5]</span>
+            <p>NVIDIA. <a href="https://www.nvidia.com/en-us/glossary/deep-learning/" target="_blank" rel="noopener noreferrer">What is Deep Learning?</a></p>
+          </li>
+          <li class="reference">
+            <span class="reference__number">[6]</span>
+            <p>OpenAI. <a href="https://openai.com/" target="_blank" rel="noopener noreferrer">GPT and Generative AI information</a>. The supplied research prompt did not specify a particular OpenAI publication.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    </main>
+<footer class="sx-footer">
+  <div class="sx-footer__inner">
+    <div class="sx-footer__grid">
+      <div class="sx-footer__col sx-footer__logo"><a href="index.html" aria-label="AI Evolution &amp; Limits — Home"><img src="assets/img/logo.png" alt="AI Evolution &amp; Limits logo" width="210" height="140" loading="lazy"></a></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Students</h2><ul class="sx-footer__list"><li>Haneen Amr</li><li>Mariam Mohamed</li><li>Mayar Mohamed</li><li>Maram Eyhab</li><li>Malak Ayman</li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Research titles</h2><ul class="sx-footer__list"><li><span class="sx-owner">Haneen Amr</span><a class="sx-title-link" href="research-01.html">The Evolution of Artificial Intelligence</a></li><li><span class="sx-owner">Mariam Mohamed</span><a class="sx-title-link" href="research-02.html">Types and Technologies of Artificial Intelligence</a></li><li><span class="sx-owner">Mayar Mohamed</span><a class="sx-title-link" href="research-03.html">How Artificial Intelligence Learns</a></li><li><span class="sx-owner">Maram Eyhab</span><a class="sx-title-link" href="research-04.html">Does Artificial Intelligence Truly Understand?</a></li><li><span class="sx-owner">Malak Ayman</span><a class="sx-title-link" href="research-05.html">Future Capabilities and Limits of Artificial Intelligence</a></li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Supervision</h2><ul class="sx-footer__list sx-footer__list--plain">
+        <li><span class="sx-footer__label">The teacher</span><strong class="sx-name">Tagreed Said</strong></li>
+        <li><span class="sx-footer__label">School principal</span><strong class="sx-name">Shaimaa Abdel Aziz</strong></li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">School details</h2><ul class="sx-footer__list sx-footer__list--plain">
+        <li><span class="sx-footer__label">School name</span><strong class="sx-name">Bint El Seddik Official Language School</strong></li>
+        <li><span class="sx-footer__label">Educational administration</span><strong class="sx-name">Sheikh Zayed Educational Administration</strong></li></ul>
+        <div class="sx-ministry"><img src="assets/img/ministry-logo.png" alt="Ministry of Education and Technical Education logo" width="110" height="110" loading="lazy"></div></div>
+    </div>
+    <div class="sx-footer__bar"><span>AI Evolution &amp; Limits · A collaborative school research project</span><a href="#top-of-page" data-top>Back to top ↑</a></div>
+  </div>
+</footer>
+
+    
+<script>
+    "use strict";
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const readingBar = document.getElementById("readingBar");
+
+    function updateReadingProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      readingBar.style.width = `${Math.max(0, Math.min(100, progress))}%`;
+    }
+
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+    window.addEventListener("resize", updateReadingProgress);
+    updateReadingProgress();
+
+    // Reveal section content and timeline milestones as they enter the viewport.
+    const revealTargets = document.querySelectorAll(
+      ".section-head, .capability-grid, .system-tabs, .system-detail, " +
+      ".network-layout, .compare-split, .example-tabs, .example-detail, " +
+      ".tech-grid, .tech-detail, .table-wrap, .hierarchy, .conclusion-panel, .reference"
+    );
+
+    if ("IntersectionObserver" in window && !reduceMotion.matches) {
+      revealTargets.forEach((element) => element.classList.add("reveal-ready"));
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealTargets.forEach((element) => revealObserver.observe(element));
+
+      const timelineObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      document.querySelectorAll(".timeline-item").forEach((item, index) => {
+        item.style.transitionDelay = `${index * 90}ms`;
+        timelineObserver.observe(item);
+      });
+    } else {
+      document.querySelectorAll(".timeline-item").forEach((item) => item.classList.add("is-visible"));
+    }
+
+    // Expandable capability cards.
+    document.querySelectorAll(".expand-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        const isOpen = button.getAttribute("aria-expanded") === "true";
+
+        button.setAttribute("aria-expanded", String(!isOpen));
+        panel.classList.toggle("is-open", !isOpen);
+        button.textContent = isOpen ? "Explore details +" : "Close details −";
+      });
+    });
+
+    // Technology approach tabs.
+    const systemContent = {
+      rules: {
+        title: "Rule-Based Systems",
+        text: "People write explicit IF–THEN rules. The rules are easy to inspect, but the system does not learn from new data and may fail when it encounters a case the rules do not cover.",
+        visual: "IF condition → THEN action",
+        small: "Example: an older customer-service program or a simple alert system."
+      },
+      ml: {
+        title: "Machine Learning",
+        text: "Algorithms learn patterns from examples in data. After training, a model can use those learned patterns to make predictions or classifications for new information.",
+        visual: "EXAMPLES + ALGORITHM → MODEL",
+        small: "Examples: house-price prediction and spam detection."
+      },
+      deep: {
+        title: "Deep Learning",
+        text: "An advanced branch of Machine Learning that uses multi-layer Artificial Neural Networks. It can handle complex information such as images, audio, and text.",
+        visual: "DATA → MULTIPLE LAYERS → RESULT",
+        small: "Neural networks are the architecture behind Deep Learning."
+      }
+    };
+
+    document.querySelectorAll("[data-system]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = systemContent[button.dataset.system];
+        document.querySelectorAll("[data-system]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        document.getElementById("systemTitle").textContent = selected.title;
+        document.getElementById("systemText").textContent = selected.text;
+        const visual = document.getElementById("systemVisual");
+        visual.firstChild.textContent = selected.visual;
+        visual.querySelector("small").textContent = selected.small;
+      });
+    });
+
+    // Build an SVG neural network: input, two hidden layers, and output.
+    const svgNS = "http://www.w3.org/2000/svg";
+    const linksGroup = document.getElementById("networkLinks");
+    const pulsesGroup = document.getElementById("networkPulses");
+    const nodesGroup = document.getElementById("networkNodes");
+
+    const networkColumns = [
+      { x: 75, ys: [85, 145, 205, 265], layer: "input" },
+      { x: 260, ys: [65, 115, 165, 215, 265], layer: "hidden" },
+      { x: 440, ys: [65, 115, 165, 215, 265], layer: "hidden" },
+      { x: 620, ys: [105, 165, 225], layer: "output" }
+    ];
+
+    networkColumns.slice(0, -1).forEach((column, columnIndex) => {
+      const next = networkColumns[columnIndex + 1];
+
+      column.ys.forEach((y1, sourceIndex) => {
+        next.ys.forEach((y2, targetIndex) => {
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", column.x);
+          line.setAttribute("y1", y1);
+          line.setAttribute("x2", next.x);
+          line.setAttribute("y2", y2);
+          line.setAttribute("class", "network-link");
+          line.dataset.from = column.layer;
+          line.dataset.to = next.layer;
+          linksGroup.appendChild(line);
+
+          if ((sourceIndex + targetIndex + columnIndex) % 4 === 0) {
+            const pulse = document.createElementNS(svgNS, "circle");
+            pulse.setAttribute("r", "3");
+            pulse.setAttribute("class", "network-pulse");
+
+            const motion = document.createElementNS(svgNS, "animateMotion");
+            motion.setAttribute("dur", `${3.2 + sourceIndex * .2}s`);
+            motion.setAttribute("begin", `${-(targetIndex * .35 + columnIndex * .7)}s`);
+            motion.setAttribute("repeatCount", "indefinite");
+            motion.setAttribute("path", `M${column.x} ${y1} L${next.x} ${y2}`);
+
+            pulse.appendChild(motion);
+            pulsesGroup.appendChild(pulse);
+          }
+        });
+      });
+    });
+
+    networkColumns.forEach((column) => {
+      column.ys.forEach((y) => {
+        const node = document.createElementNS(svgNS, "circle");
+        node.setAttribute("cx", column.x);
+        node.setAttribute("cy", y);
+        node.setAttribute("r", "10");
+        node.setAttribute("class", "network-node");
+        node.dataset.layer = column.layer;
+        nodesGroup.appendChild(node);
+      });
+    });
+
+    const layerDescriptions = {
+      input: ["Input layer", "Receives data such as image pixels, words, or measurements."],
+      hidden: ["Hidden layers", "Process and transform information. Multiple layers can identify and combine patterns."],
+      output: ["Output layer", "Produces a result, such as a classification or prediction."]
+    };
+
+    document.querySelectorAll("[data-layer]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.layer;
+        document.querySelectorAll("[data-layer]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        document.querySelectorAll(".network-node").forEach((node) => {
+          node.classList.toggle("is-active", node.dataset.layer === selected);
+        });
+
+        document.querySelectorAll(".network-link").forEach((link) => {
+          link.style.stroke = (link.dataset.from === selected || link.dataset.to === selected)
+            ? "rgba(220,226,208,.72)"
+            : "";
+        });
+
+        const [title, description] = layerDescriptions[selected];
+        document.querySelector("#layerDetail h3").textContent = title;
+        document.querySelector("#layerDetail p").textContent = description;
+      });
+    });
+
+    // Traditional AI and Generative AI example switcher.
+    const examples = {
+      email: {
+        title: "Email example",
+        text: "Traditional AI can classify an email as spam or not spam. Generative AI can draft a new email in response to a prompt."
+      },
+      image: {
+        title: "Image example",
+        text: "Traditional AI can classify an image as a cat or a dog. Generative AI can create a new image from a written description."
+      },
+      writing: {
+        title: "Writing and music example",
+        text: "Traditional AI can estimate a value or analyze existing content. Generative AI can draft an article, create an image, or compose audio from an instruction."
+      }
+    };
+
+    document.querySelectorAll("[data-example]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = examples[button.dataset.example];
+        document.querySelectorAll("[data-example]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        document.getElementById("exampleTitle").textContent = selected.title;
+        document.getElementById("exampleText").textContent = selected.text;
+      });
+    });
+
+    // Technology cards update the same in-page information panel.
+    const technologies = {
+      nlp: {
+        title: "Natural Language Processing (NLP)",
+        what: "A field of AI focused on enabling computers to work with human language.",
+        how: "Language-processing methods identify and analyze patterns in text or speech.",
+        data: "Written text and, in some systems, transcribed or spoken language.",
+        results: "Language-related outputs such as classifications, summaries, or translations.",
+        uses: "Translation, summarization, and sentiment analysis.",
+        examples: "Language tools and applications that process human communication."
+      },
+      vision: {
+        title: "Computer Vision",
+        what: "A field of AI focused on analyzing and understanding images and videos.",
+        how: "A system processes visual information to identify patterns, objects, or categories.",
+        data: "Images, video frames, and associated labels or other task-specific information.",
+        results: "Classifications, detected objects, or other visual analysis results.",
+        uses: "Face recognition, self-driving cars, and medical X-ray analysis.",
+        examples: "Visual recognition and image-analysis systems."
+      },
+      speech: {
+        title: "Speech Recognition",
+        what: "Technology that processes spoken language and can convert speech into text.",
+        how: "The system analyzes audio signals and identifies spoken words or commands.",
+        data: "Audio recordings and speech signals.",
+        results: "Transcribed text or recognized voice commands.",
+        uses: "Voice assistants such as Siri and Alexa, and voice-to-text tools.",
+        examples: "Speech interfaces and voice-command systems."
+      },
+      llm: {
+        title: "Large Language Models (LLMs)",
+        what: "Large models designed to understand and generate language.",
+        how: "They learn statistical patterns from very large text datasets during training and use them to produce responses.",
+        data: "Very large text datasets; the exact data depends on the model.",
+        results: "Generated or transformed language, such as chatbot responses.",
+        uses: "Modern chatbots and other language-generation applications.",
+        examples: "GPT, Gemini, and Claude are examples named in the research prompt."
+      },
+      transformers: {
+        title: "Transformers",
+        what: "A neural-network architecture for processing sequences and relationships in context.",
+        how: "Attention mechanisms help the model weigh relationships between elements in a sequence.",
+        data: "Sequences such as text tokens; inputs vary by the system and task.",
+        results: "Contextual representations that can support language understanding or generation.",
+        uses: "A key architecture behind modern LLMs and other sequence-processing models.",
+        examples: "Introduced in the 2017 paper “Attention Is All You Need.”"
+      }
+    };
+
+    document.querySelectorAll("[data-tech]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = technologies[button.dataset.tech];
+        document.querySelectorAll("[data-tech]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        document.getElementById("techTitle").textContent = selected.title;
+        document.getElementById("techWhat").textContent = selected.what;
+        document.getElementById("techHow").textContent = selected.how;
+        document.getElementById("techData").textContent = selected.data;
+        document.getElementById("techResults").textContent = selected.results;
+        document.getElementById("techUses").textContent = selected.uses;
+        document.getElementById("techExamples").textContent = selected.examples;
+      });
+    });
+
+    // Interactive nested AI hierarchy.
+    const hierarchyCopy = {
+      ai: [
+        "Artificial Intelligence",
+        "The broad field of creating computer systems that perform tasks associated with intelligent behavior."
+      ],
+      ml: [
+        "Machine Learning",
+        "A branch of AI in which systems learn patterns from data and use those patterns to produce outputs."
+      ],
+      deep: [
+        "Deep Learning",
+        "A branch of Machine Learning that uses multi-layer artificial neural networks."
+      ],
+      gen: [
+        "Generative AI",
+        "An area of AI applications that creates new content. Many modern systems rely heavily on Deep Learning, but this is a simplified relationship rather than a universal rule."
+      ]
+    };
+
+    document.querySelectorAll("[data-hierarchy]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.hierarchy;
+        document.querySelectorAll("[data-hierarchy]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        const detail = document.getElementById("hierarchyDetail");
+        const title = document.createElement("strong");
+        title.textContent = hierarchyCopy[key][0];
+        detail.replaceChildren(title, document.createTextNode(hierarchyCopy[key][1]));
+      });
+    });
+  </script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/hero-fx.js" defer></script>
+</body>
+</html>

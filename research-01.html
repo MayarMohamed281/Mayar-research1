@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17110F">
+  <meta name="description" content="An interactive digital museum exploring the history and evolution of artificial intelligence.">
+  <title>The AI Time Machine — Research 01</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    #research-1 {
+      --peach: #E8CAB3;
+      --beige: #DDB594;
+      --sand: #C5A480;
+      --rose: #C6907C;
+      --sienna: #944B33;
+      --mauve: #6F5654;
+      --brown-black: #17110F;
+      --black: #000000;
+      --warm-white: #F8F1EB;
+      --ink: #271B17;
+      --muted-dark: #725F56;
+      --line-light: rgba(39, 27, 23, .18);
+      --line-dark: rgba(248, 241, 235, .18);
+      --display: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --mono: "DM Mono", monospace;
+      color-scheme: dark;
+      margin: 0;
+      background: var(--brown-black);
+      color: var(--warm-white);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #research-1 *,
+    #research-1 *::before,
+    #research-1 *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    #research-1 { overflow-x: hidden; overflow-wrap: break-word; }
+    #research-1 p { max-width: 78ch; }
+    #research-1 img { max-width: 100%; }
+
+/* Shared project header — common across all research pages */
+.project-header{width:100%;border-bottom:1px solid rgba(216,180,90,.28);background:#050505;color:#f5f5ef;position:relative;z-index:50}
+.project-header *{box-sizing:border-box}
+.project-header__inner{width:min(1380px,calc(100% - 32px));min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-inline:auto}
+.project-header__brand{display:flex;flex:0 0 auto;align-items:center;gap:11px;text-decoration:none}
+.project-header__logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid #d8b45a;color:#f3d889;font:700 1rem Arial,sans-serif;letter-spacing:-.08em;text-decoration:none}
+.project-header__name{color:#f5f5ef;font:700 .9rem Arial,sans-serif;white-space:nowrap}
+.project-header__nav{display:flex;align-items:stretch;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+.project-header__nav a{position:relative;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 10px;color:#c3c0b5;text-align:center;text-decoration:none;font-family:Arial,sans-serif;transition:color .2s ease,text-shadow .2s ease}
+.project-header__nav a::after{content:"";position:absolute;right:10px;bottom:1px;left:10px;height:2px;background:#d8b45a;box-shadow:0 0 10px rgba(216,180,90,.45);transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+.project-header__nav a:hover,.project-header__nav a:focus-visible,.project-header__nav a[aria-current="page"]{color:#f3d889;text-shadow:0 0 10px rgba(216,180,90,.3)}
+.project-header__nav a:hover::after,.project-header__nav a:focus-visible::after,.project-header__nav a[aria-current="page"]::after{transform:scaleX(1)}
+.project-header__number{display:none}
+.project-header__link-title{max-width:175px;font-size:.7rem;line-height:1.25}
+.project-header__nav a:focus-visible,.project-header__logo:focus-visible{outline:2px solid #f3d889;outline-offset:3px}
+@media(max-width:1050px){.project-header__inner{align-items:flex-start;flex-direction:column;gap:8px;padding-block:10px}.project-header__nav{width:100%;justify-content:space-between}.project-header__nav a{flex:1 1 145px}}
+@media(max-width:600px){.project-header__inner{width:calc(100% - 24px)}.project-header__name{font-size:.84rem}.project-header__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.project-header__nav a{min-height:48px;padding:5px}.project-header__link-title{font-size:.67rem}.project-header__nav a::after{right:8px;left:8px}}
+
+
+    #research-1 a { color: inherit; }
+    #research-1 button { font: inherit; color: inherit; }
+    #research-1 button,
+    #research-1 a { -webkit-tap-highlight-color: transparent; }
+
+    #research-1 :focus-visible {
+      outline: 3px solid var(--beige);
+      outline-offset: 4px;
+    }
+
+    #research-1 .museum-wrap {
+      width: min(1160px, calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    #research-1 .site-nav {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line-dark);
+      background: rgba(23, 17, 15, .96);
+      backdrop-filter: blur(14px);
+    }
+
+    #research-1 .site-nav__inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    #research-1 .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--warm-white);
+      font: 600 .78rem var(--mono);
+      letter-spacing: .07em;
+      text-decoration: none;
+    }
+
+    #research-1 .brand__mark {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--rose);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(198, 144, 124, .4);
+    }
+
+    #research-1 .site-links {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    #research-1 .site-links a {
+      min-width: 38px;
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      padding-inline: 9px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      color: rgba(248, 241, 235, .7);
+      font: 500 .65rem var(--mono);
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    #research-1 .site-links a:first-child { min-width: 58px; }
+
+    #research-1 .site-links a:hover,
+    #research-1 .site-links a[aria-current="page"] {
+      border-color: var(--rose);
+      background: rgba(198, 144, 124, .12);
+      color: var(--peach);
+    }
+
+    #research-1 .project-journey {
+      border-bottom: 1px solid var(--line-dark);
+      background: #100C0A;
+    }
+
+    #research-1 .project-journey__inner {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    #research-1 .project-journey__label {
+      color: rgba(248, 241, 235, .62);
+      font: .62rem var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    #research-1 .journey-links {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    #research-1 .journey-links a,
+    #research-1 .journey-links span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(248, 241, 235, .58);
+      font-size: .65rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #research-1 .journey-links [aria-current="step"] { color: var(--peach); }
+
+    #research-1 .journey-number {
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font: .58rem var(--mono);
+    }
+
+    #research-1 .museum-hero {
+      position: relative;
+      min-height: min(820px, calc(100svh - 122px));
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+      background:
+        radial-gradient(ellipse at 74% 48%, rgba(148, 75, 51, .25), transparent 38%),
+        linear-gradient(120deg, #17110F 3%, #261A16 55%, #17110F 100%);
+    }
+
+    #research-1 .museum-hero::before,
+    #research-1 .museum-hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    #research-1 .museum-hero::before {
+      width: 540px;
+      height: 540px;
+      right: -210px;
+      top: -170px;
+      border: 1px solid rgba(232, 202, 179, .2);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 48px rgba(232, 202, 179, .025),
+        0 0 0 96px rgba(232, 202, 179, .02);
+    }
+
+    #research-1 .museum-hero::after {
+      inset: 0;
+      opacity: .14;
+      background-image: radial-gradient(var(--peach) .7px, transparent .7px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(90deg, transparent, black 80%);
+    }
+
+    #research-1 .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      align-items: center;
+      gap: 45px;
+      padding-block: 76px 95px;
+    }
+
+    #research-1 .eyebrow,
+    #research-1 .section-kicker {
+      color: var(--beige);
+      font: 500 .67rem var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    #research-1 h1,
+    #research-1 h2,
+    #research-1 h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    #research-1 .museum-hero h1 {
+      max-width: 750px;
+      margin-top: 20px;
+      font-size: clamp(3.4rem, 8vw, 7rem);
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    #research-1 .museum-hero h1 span { color: var(--peach); }
+
+    #research-1 .hero-subtitle {
+      margin: 18px 0 0;
+      color: var(--beige);
+      font: 500 clamp(1.2rem, 2.4vw, 1.8rem) var(--display);
+    }
+
+    #research-1 .hero-copy {
+      max-width: 550px;
+      margin: 17px 0 0;
+      color: rgba(248, 241, 235, .78);
+      font-size: .95rem;
+    }
+
+    #research-1 .hero-button,
+    #research-1 .action-button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 27px;
+      padding: 10px 16px;
+      border: 1px solid var(--sienna);
+      border-radius: 2px;
+      background: var(--sienna);
+      color: var(--warm-white);
+      font: 600 .72rem var(--mono);
+      letter-spacing: .05em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    #research-1 .hero-button:hover,
+    #research-1 .action-button:hover {
+      transform: translateY(-2px);
+      border-color: var(--beige);
+      background: transparent;
+      color: var(--peach);
+    }
+
+    #research-1 .hero-art {
+      position: relative;
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+    }
+
+    #research-1 .computer-window {
+      width: min(100%, 430px);
+      padding: 15px;
+      border: 1px solid rgba(232, 202, 179, .38);
+      background: rgba(0, 0, 0, .28);
+      box-shadow: 0 25px 90px rgba(0, 0, 0, .3);
+      transform: rotate(-2deg);
+    }
+
+    #research-1 .computer-window__bar {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--beige);
+      font: .6rem var(--mono);
+      letter-spacing: .1em;
+    }
+
+    #research-1 .computer-screen {
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      margin-top: 13px;
+      padding: 25px;
+      border: 1px solid rgba(221, 181, 148, .25);
+      background:
+        repeating-linear-gradient(0deg, rgba(232,202,179,.035) 0 1px, transparent 1px 5px),
+        #100C0A;
+      text-align: center;
+    }
+
+    #research-1 .computer-screen strong {
+      display: block;
+      color: var(--peach);
+      font: 500 clamp(1.7rem, 3vw, 2.6rem) var(--display);
+    }
+
+    #research-1 .computer-screen span {
+      display: block;
+      margin-top: 12px;
+      color: var(--beige);
+      font: .65rem var(--mono);
+      letter-spacing: .12em;
+    }
+
+    #research-1 .floating-year {
+      position: absolute;
+      color: rgba(232, 202, 179, .75);
+      font: .7rem var(--mono);
+      animation: museum-float 5s ease-in-out infinite;
+    }
+
+    #research-1 .floating-year--one { top: 6%; right: 3%; }
+    #research-1 .floating-year--two { bottom: 8%; left: 2%; animation-delay: -2s; }
+    #research-1 .floating-year--three { top: 27%; left: -3%; animation-delay: -1s; }
+
+    #research-1 .hero-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      color: rgba(248, 241, 235, .55);
+      font: .58rem var(--mono);
+      letter-spacing: .1em;
+    }
+
+    #research-1 .museum-section {
+      padding-block: clamp(70px, 9vw, 116px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    #research-1 .museum-section--light {
+      background: var(--peach);
+      color: var(--ink);
+    }
+
+    #research-1 .museum-section--sand {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    #research-1 .museum-section--dark {
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(148,75,51,.12), transparent 42%),
+        var(--brown-black);
+    }
+
+    #research-1 .section-heading {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 25px;
+      margin-bottom: 35px;
+    }
+
+    #research-1 .section-heading .section-kicker { padding-top: 9px; }
+
+    #research-1 .museum-section--light .section-kicker,
+    #research-1 .museum-section--sand .section-kicker { color: var(--sienna); }
+
+    #research-1 .section-heading h2 {
+      max-width: 850px;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    #research-1 .section-heading p {
+      max-width: 760px;
+      margin: 14px 0 0;
+      color: inherit;
+      opacity: .76;
+      font-size: .9rem;
+    }
+
+    #research-1 .split-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line-light);
+    }
+
+    #research-1 .system-choice {
+      min-height: 250px;
+      padding: clamp(22px, 4vw, 38px);
+      border: 0;
+      background: rgba(248, 241, 235, .17);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+
+    #research-1 .system-choice + .system-choice {
+      border-left: 1px solid var(--line-light);
+    }
+
+    #research-1 .system-choice:hover,
+    #research-1 .system-choice[aria-pressed="true"] {
+      background: rgba(248, 241, 235, .38);
+      box-shadow: inset 0 4px var(--sienna);
+    }
+
+    #research-1 .system-choice small {
+      color: var(--sienna);
+      font: .64rem var(--mono);
+      letter-spacing: .09em;
+    }
+
+    #research-1 .system-choice h3 {
+      margin-top: 13px;
+      font-size: 1.65rem;
+    }
+
+    #research-1 .system-choice p {
+      margin: 11px 0 0;
+      font-size: .83rem;
+    }
+
+    #research-1 .comparison-result {
+      min-height: 76px;
+      margin-top: 14px;
+      padding: 17px;
+      border-left: 3px solid var(--sienna);
+      background: rgba(248, 241, 235, .24);
+      font-size: .84rem;
+    }
+
+    #research-1 .comparison-result strong { color: var(--sienna); }
+
+    #research-1 .profile-grid,
+    #research-1 .breakthrough-grid,
+    #research-1 .force-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    #research-1 .archive-card {
+      border: 1px solid var(--line-dark);
+      background: rgba(248, 241, 235, .045);
+    }
+
+    #research-1 .museum-section--light .archive-card,
+    #research-1 .museum-section--sand .archive-card {
+      border-color: var(--line-light);
+      background: rgba(248, 241, 235, .22);
+    }
+
+    #research-1 .profile-button,
+    #research-1 .expand-card {
+      width: 100%;
+      min-height: 100%;
+      padding: 20px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #research-1 .profile-button:hover,
+    #research-1 .expand-card:hover {
+      background: rgba(198, 144, 124, .12);
+    }
+
+    #research-1 .profile-button strong,
+    #research-1 .expand-card strong {
+      display: block;
+      font: 500 1.2rem var(--display);
+    }
+
+    #research-1 .profile-button small,
+    #research-1 .expand-card small {
+      display: block;
+      margin-top: 7px;
+      color: var(--beige);
+      font: .62rem var(--mono);
+      text-transform: uppercase;
+    }
+
+    #research-1 .museum-section--light .profile-button small,
+    #research-1 .museum-section--sand .profile-button small,
+    #research-1 .museum-section--light .expand-card small,
+    #research-1 .museum-section--sand .expand-card small { color: var(--sienna); }
+
+    #research-1 .profile-detail,
+    #research-1 .expand-detail {
+      display: none;
+      padding: 0 20px 20px;
+      color: inherit;
+      opacity: .82;
+      font-size: .8rem;
+    }
+
+    #research-1 .profile-detail.is-open,
+    #research-1 .expand-detail.is-open { display: block; }
+
+    #research-1 .turing-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 25px;
+      align-items: stretch;
+      margin-bottom: 40px;
+    }
+
+    #research-1 .portrait-placeholder {
+      min-height: 265px;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      border: 1px dashed rgba(39,27,23,.5);
+      background: rgba(248,241,235,.16);
+      color: var(--muted-dark);
+      text-align: center;
+    }
+
+    #research-1 .portrait-placeholder strong {
+      display: block;
+      color: var(--sienna);
+      font: 500 1.2rem var(--display);
+    }
+
+    #research-1 .portrait-placeholder small {
+      display: block;
+      margin-top: 8px;
+      font-size: .68rem;
+    }
+
+    #research-1 .turing-copy {
+      padding: 25px;
+      border: 1px solid var(--line-light);
+      background: rgba(248,241,235,.2);
+    }
+
+    #research-1 .turing-copy h3 { font-size: 1.7rem; }
+    #research-1 .turing-copy p { margin: 12px 0 0; font-size: .86rem; }
+
+    #research-1 .simulation {
+      padding: 24px;
+      border: 1px solid var(--line-dark);
+      background: rgba(0,0,0,.2);
+    }
+
+    #research-1 .simulation-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    #research-1 .response-option {
+      min-height: 145px;
+      padding: 16px;
+      border: 1px solid var(--line-dark);
+      background: rgba(248,241,235,.04);
+      color: var(--warm-white);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #research-1 .response-option:hover,
+    #research-1 .response-option[aria-pressed="true"] {
+      border-color: var(--rose);
+      background: rgba(198,144,124,.12);
+    }
+
+    #research-1 .response-option small {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--beige);
+      font: .6rem var(--mono);
+      text-transform: uppercase;
+    }
+
+    #research-1 .simulation-result {
+      min-height: 55px;
+      margin-top: 13px;
+      color: var(--peach);
+      font-size: .82rem;
+    }
+
+    #research-1 .disclaimer {
+      margin: 13px 0 0;
+      color: rgba(248,241,235,.62);
+      font-size: .7rem;
+    }
+
+    #research-1 .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    #research-1 .era-select,
+    #research-1 .timeline-event {
+      padding: 9px 11px;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: rgba(248,241,235,.72);
+      font: .61rem var(--mono);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    #research-1 .era-select:hover,
+    #research-1 .era-select[aria-pressed="true"],
+    #research-1 .timeline-event:hover,
+    #research-1 .timeline-event[aria-pressed="true"] {
+      border-color: var(--sienna);
+      background: rgba(148,75,51,.24);
+      color: var(--peach);
+    }
+
+    #research-1 .timeline-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 5px 2px 15px;
+      scrollbar-color: var(--sienna) #100C0A;
+    }
+
+    #research-1 .timeline-event {
+      min-width: 112px;
+      min-height: 66px;
+      flex: 0 0 auto;
+      text-align: left;
+    }
+
+    #research-1 .timeline-event strong {
+      display: block;
+      color: var(--peach);
+      font-size: .72rem;
+    }
+
+    #research-1 .timeline-event span {
+      display: block;
+      margin-top: 4px;
+      font: .55rem var(--sans);
+    }
+
+    #research-1 .timeline-progress {
+      height: 3px;
+      margin: 8px 0 22px;
+      background: rgba(248,241,235,.13);
+    }
+
+    #research-1 .timeline-progress__bar {
+      width: 0;
+      height: 100%;
+      background: var(--sienna);
+      transition: width .35s ease;
+    }
+
+    #research-1 .event-panel {
+      min-height: 240px;
+      display: grid;
+      grid-template-columns: 1fr .55fr;
+      gap: 24px;
+      padding: clamp(20px,4vw,34px);
+      border: 1px solid var(--line-dark);
+      background: #100C0A;
+      animation: panel-in .3s ease both;
+    }
+
+    #research-1 .event-panel__date {
+      color: var(--beige);
+      font: .7rem var(--mono);
+      letter-spacing: .1em;
+    }
+
+    #research-1 .event-panel h3 {
+      margin-top: 9px;
+      color: var(--peach);
+      font-size: clamp(1.55rem, 3vw, 2.4rem);
+    }
+
+    #research-1 .event-panel p {
+      max-width: 700px;
+      margin: 12px 0 0;
+      color: rgba(248,241,235,.78);
+      font-size: .85rem;
+    }
+
+    #research-1 .event-image-placeholder {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      padding: 15px;
+      border: 1px dashed rgba(232,202,179,.35);
+      color: rgba(248,241,235,.62);
+      text-align: center;
+      font-size: .72rem;
+    }
+
+    #research-1 .timeline-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    #research-1 .timeline-nav button {
+      padding: 9px 12px;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--peach);
+      cursor: pointer;
+    }
+
+    #research-1 .timeline-nav button:hover { border-color: var(--rose); }
+
+    #research-1 .breakthrough-grid { grid-template-columns: repeat(2, 1fr); }
+
+    #research-1 .chess-board {
+      width: min(100%, 210px);
+      aspect-ratio: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 16px;
+      border: 1px solid var(--mauve);
+    }
+
+    #research-1 .chess-board span:nth-child(odd) { background: var(--beige); }
+    #research-1 .chess-board span:nth-child(even) { background: var(--mauve); }
+    #research-1 .chess-board span:nth-child(8n + 1),
+    #research-1 .chess-board span:nth-child(8n + 4) { background: var(--mauve); }
+    #research-1 .chess-board span:nth-child(8n + 2),
+    #research-1 .chess-board span:nth-child(8n + 3) { background: var(--beige); }
+
+    #research-1 .go-board {
+      width: min(100%, 210px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      margin-top: 16px;
+      border: 1px solid var(--sienna);
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(39,27,23,.35) 49% 51%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(39,27,23,.35) 49% 51%, transparent 51%),
+        var(--sand);
+    }
+
+    #research-1 .go-board span {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: var(--brown-black);
+      box-shadow: 35px 36px 0 var(--warm-white), -34px 36px 0 var(--brown-black);
+    }
+
+    #research-1 .force-grid { grid-template-columns: repeat(4, 1fr); }
+
+    #research-1 .force-diagram {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 18px 0 6px;
+      color: var(--beige);
+      font: .65rem var(--mono);
+    }
+
+    #research-1 .force-diagram span {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--rose);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    #research-1 .force-diagram span:nth-child(2) { animation-delay: .3s; }
+    #research-1 .force-diagram span:nth-child(3) { animation-delay: .6s; }
+
+    #research-1 .progression {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 25px;
+      border-block: 1px solid var(--line-dark);
+    }
+
+    #research-1 .progression span {
+      padding: 9px 11px;
+      border: 1px solid var(--line-dark);
+      color: var(--peach);
+      font: .62rem var(--mono);
+    }
+
+    #research-1 .progression b { color: var(--rose); }
+
+    #research-1 .turning-point {
+      margin-top: 24px;
+      padding: 24px;
+      border-left: 3px solid var(--sienna);
+      background: rgba(148,75,51,.15);
+    }
+
+    #research-1 .turning-point strong {
+      display: block;
+      color: var(--peach);
+      font: 500 1.4rem var(--display);
+    }
+
+    #research-1 .question-reveal {
+      margin-top: 28px;
+      padding: 24px;
+      border: 1px solid var(--line-dark);
+      background: #100C0A;
+    }
+
+    #research-1 .question-reveal button {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border: 1px solid var(--rose);
+      background: transparent;
+      color: var(--peach);
+      cursor: pointer;
+    }
+
+    #research-1 .answer-reveal {
+      display: none;
+      margin-top: 15px;
+      color: rgba(248,241,235,.8);
+    }
+
+    #research-1 .answer-reveal.is-open { display: block; }
+
+    #research-1 .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    #research-1 .gallery-item {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13px;
+      border: 1px dashed rgba(232,202,179,.35);
+      background: rgba(0,0,0,.16);
+      color: var(--warm-white);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #research-1 .gallery-item:hover {
+      border-color: var(--rose);
+      background: rgba(148,75,51,.2);
+    }
+
+    #research-1 .gallery-item strong {
+      color: var(--peach);
+      font: 500 1rem var(--display);
+    }
+
+    #research-1 .gallery-item small {
+      color: rgba(248,241,235,.58);
+      font-size: .62rem;
+    }
+
+    #research-1 .lightbox {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(0,0,0,.86);
+    }
+
+    #research-1 .lightbox.is-open { display: grid; }
+
+    #research-1 .lightbox__panel {
+      width: min(620px, 100%);
+      padding: 24px;
+      border: 1px solid var(--rose);
+      background: var(--brown-black);
+    }
+
+    #research-1 .lightbox__close {
+      float: right;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    #research-1 .lightbox__image {
+      min-height: 210px;
+      display: grid;
+      gap: 12px;
+      place-items: center;
+      margin-top: 36px;
+      padding: 12px;
+      border: 1px solid rgba(232,202,179,.25);
+      color: var(--peach);
+      text-align: center;
+    }
+    #research-1 .lightbox__image img{display:block;max-width:100%;max-height:65vh;object-fit:contain}
+    #research-1 .lightbox__image p{margin:0;font-size:.72rem}
+    #research-1 .lightbox__image a{color:var(--beige);font-size:.72rem}
+
+    #research-1 .references {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: sources;
+    }
+
+    #research-1 .reference {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line-dark);
+      counter-increment: sources;
+    }
+
+    #research-1 .reference::before {
+      content: "[" counter(sources) "]";
+      color: var(--beige);
+      font: .68rem var(--mono);
+    }
+
+    #research-1 .reference p {
+      margin: 0;
+      color: rgba(248,241,235,.8);
+      font-size: .78rem;
+    }
+
+    #research-1 .reference a {
+      color: var(--peach);
+      text-underline-offset: 3px;
+    }
+
+    #research-1 .site-footer {
+      padding-block: 24px;
+      color: rgba(248,241,235,.65);
+      font-size: .68rem;
+    }
+
+    #research-1 .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    #research-1 .back-top {
+      position: fixed;
+      z-index: 15;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rose);
+      border-radius: 50%;
+      background: var(--brown-black);
+      color: var(--peach);
+      text-decoration: none;
+    }
+
+    #research-1 .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    #research-1 .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    #research-1 sup a {
+      color: var(--sienna);
+      font: .64rem var(--mono);
+      text-decoration: none;
+    }
+
+    #research-1 .museum-section--dark sup a { color: var(--beige); }
+
+    @keyframes museum-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes panel-in {
+      from { opacity: .35; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      50% { transform: scale(1.35); background: var(--sienna); }
+    }
+
+    @media (max-width: 850px) {
+      #research-1 .hero-grid { grid-template-columns: 1fr .8fr; gap: 20px; }
+      #research-1 .profile-grid { grid-template-columns: repeat(2, 1fr); }
+      #research-1 .force-grid { grid-template-columns: repeat(2, 1fr); }
+      #research-1 .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      #research-1 .museum-wrap { width: min(100% - 30px, 1160px); }
+      #research-1 .site-nav__inner { align-items: flex-start; flex-direction: column; padding-block: 10px; gap: 9px; }
+      #research-1 .site-links { width: 100%; justify-content: space-between; gap: 4px; }
+      #research-1 .site-links a { min-width: 32px; min-height: 33px; padding-inline: 5px; font-size: .58rem; }
+      #research-1 .site-links a:first-child { min-width: 48px; }
+      #research-1 .project-journey__inner { align-items: flex-start; flex-direction: column; padding-block: 10px; gap: 8px; }
+      #research-1 .journey-links { width: 100%; justify-content: space-between; gap: 3px; }
+      #research-1 .journey-links a,
+      #research-1 .journey-links span { font-size: 0; }
+      #research-1 .journey-number { width: 22px; height: 22px; font-size: .56rem; }
+      #research-1 .hero-grid { grid-template-columns: 1fr; padding-block: 58px 75px; }
+      #research-1 .hero-art { min-height: 300px; }
+      #research-1 .computer-screen { min-height: 180px; }
+      #research-1 .section-heading { grid-template-columns: 1fr; gap: 5px; }
+      #research-1 .split-panel,
+      #research-1 .turing-layout,
+      #research-1 .event-panel { grid-template-columns: 1fr; }
+      #research-1 .system-choice { min-height: 210px; }
+      #research-1 .system-choice + .system-choice { border-top: 1px solid var(--line-light); border-left: 0; }
+      #research-1 .simulation-options { grid-template-columns: 1fr; }
+      #research-1 .profile-grid,
+      #research-1 .breakthrough-grid,
+      #research-1 .force-grid { grid-template-columns: 1fr; }
+      #research-1 .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      #research-1 .gallery-item { min-height: 125px; }
+      #research-1 .site-footer__inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #research-1 *,
+      #research-1 *::before,
+      #research-1 *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      #research-1 .reveal { opacity: 1; transform: none; }
+    }
+
+    #research-1 .portrait-image,#research-1 .archive-feature-image{margin:0;overflow:hidden;border:1px solid var(--line-light);background:#211713}
+    #research-1 .portrait-image img{display:block;width:100%;height:100%;min-height:300px;max-height:430px;object-fit:cover;object-position:center 25%;filter:sepia(.12)}
+    #research-1 .portrait-image figcaption,#research-1 .archive-feature-image figcaption{padding:10px 13px;color:var(--muted-dark);font-size:.68rem;line-height:1.5}
+    #research-1 .portrait-image figcaption a,#research-1 .archive-feature-image figcaption a{color:var(--sienna);text-underline-offset:3px}
+    #research-1 .archive-feature-image{margin:24px 0 28px}
+    #research-1 .archive-feature-image img{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center 42%}
+    #research-1 .exhibition-photo{display:block;width:100%;height:145px;object-fit:cover;margin:14px 0;border:1px solid var(--line-light)}
+    #research-1 .gallery-photo{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+    #research-1 .gallery-photo img{width:100%;height:150px;object-fit:cover;display:block;filter:saturate(.82)}
+    #research-1 .gallery-photo:hover img{filter:saturate(1);transform:scale(1.015)}
+    #research-1 .gallery-photo strong,#research-1 .gallery-concept strong{display:block}
+    #research-1 .gallery-photo small,#research-1 .gallery-concept small{display:block;line-height:1.45}
+    #research-1 .gallery-concept{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    #research-1 .archive-illustration{display:grid;place-items:center;min-height:105px;background:linear-gradient(135deg,#2b1c17,#5b3326);border:1px solid rgba(232,202,179,.2);color:var(--peach);font: .7rem var(--mono);letter-spacing:.08em}
+    #research-1 .archive-illustration--computer::before{content:"";width:68%;height:55px;border:5px solid #c5a480;border-radius:5px;background:linear-gradient(#17110f,#34241d);box-shadow:0 12px 0 -7px #c5a480,0 20px 0 -13px #c5a480}
+    #research-1 .archive-illustration--terminal{font-size:.8rem}
+    #research-1 .archive-illustration--network{background-image:radial-gradient(circle at 20% 35%,#e8cab3 0 3px,transparent 4px),radial-gradient(circle at 50% 25%,#c6907c 0 3px,transparent 4px),radial-gradient(circle at 75% 65%,#e8cab3 0 3px,transparent 4px),linear-gradient(35deg,transparent 49%,rgba(221,181,148,.6) 50%,transparent 51%);background-size:100% 100%}
+    #research-1 .archive-illustration--transformer{font-size:.8rem}
+    #research-1 .gallery-item{min-width:0}
+    #research-1 .gallery-photo:hover{border-color:var(--rose)}
+    #research-1 .event-image-placeholder img{display:block;width:100%;max-height:260px;object-fit:cover}
+    #research-1 .event-image-placeholder figcaption{margin-top:8px;color:rgba(248,241,235,.62);font-size:.65rem;line-height:1.45}
+    #research-1 .event-image-placeholder figcaption a{color:var(--peach)}
+    #research-1 .museum-section p{overflow-wrap:anywhere}
+    #research-1 .section-heading>div{min-width:0}
+    @media(max-width:620px){#research-1 .portrait-image img{min-height:230px;max-height:300px}#research-1 .archive-feature-image img{max-height:240px}#research-1 .gallery-photo img{height:125px}#research-1 .exhibition-photo{height:125px}}
+
+  
+    /* Correct expandable-card flow: opened content pushes later cards down */
+    #research-1 .profile-grid,
+    #research-1 .breakthrough-grid,
+    #research-1 .force-grid {
+      align-items: start;
+      align-content: start;
+      grid-auto-rows: auto;
+    }
+
+    #research-1 .archive-card {
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      position: relative;
+    }
+
+    #research-1 .profile-button,
+    #research-1 .expand-card {
+      display: block;
+      flex: 0 0 auto;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      text-align: left;
+    }
+
+    #research-1 .profile-detail,
+    #research-1 .expand-detail {
+      position: static;
+      inset: auto;
+      display: none;
+      flex: 0 0 auto;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      overflow: visible;
+      clear: both;
+      padding: 0 20px 20px;
+      margin: 0;
+      line-height: 1.75;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      transform: none;
+    }
+
+    #research-1 .profile-detail.is-open,
+    #research-1 .expand-detail.is-open {
+      display: block;
+    }
+
+    #research-1 .archive-card.reveal,
+    #research-1 .archive-card.reveal.is-visible {
+      height: auto;
+      overflow: visible;
+    }
+
+    #research-1 .event-image-placeholder {
+      min-width: 0;
+      width: 100%;
+      min-height: 0;
+      height: auto;
+      display: block;
+      overflow: visible;
+      padding: 12px;
+    }
+
+    #research-1 .event-image-placeholder figure {
+      margin: 0;
+      width: 100%;
+    }
+
+    #research-1 .event-image-placeholder .timeline-artwork {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid rgba(232,202,179,.25);
+      background: #211713;
+    }
+
+    #research-1 .event-image-placeholder figcaption {
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    #research-1 .event-panel {
+      min-height: 0;
+      height: auto;
+      align-items: start;
+      grid-auto-rows: auto;
+    }
+
+    #research-1 .event-panel > * {
+      min-width: 0;
+    }
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-header.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/identity.css">
+</head>
+
+<body id="research-1" data-theme="r1">
+<a id="top-of-page"></a>
+<header class="sx-header">
+  <div class="sx-header__inner">
+    <a class="sx-brand" href="index.html" aria-label="AI Evolution &amp; Limits — back to Home"><img src="assets/img/logo-header.png" alt="AI Evolution &amp; Limits logo" width="72" height="48"></a>
+    <button class="sx-burger" type="button" aria-expanded="false" aria-controls="sx-nav" aria-label="Open menu"><span></span></button>
+    <nav class="sx-nav" id="sx-nav" aria-label="Main project pages"><a href="index.html" title="Home"><span>Home</span></a><a href="research-01.html" title="The Evolution of Artificial Intelligence" aria-current="page"><span>Evolution of AI</span></a><a href="research-02.html" title="Types and Technologies of Artificial Intelligence"><span>Types &amp; Technologies</span></a><a href="research-03.html" title="How Artificial Intelligence Learns"><span>How AI Works</span></a><a href="research-04.html" title="Does Artificial Intelligence Truly Understand?"><span>Does AI Understand?</span></a><a href="research-05.html" title="Future Capabilities and Limits of Artificial Intelligence"><span>Future &amp; Limits</span></a></nav>
+  </div>
+</header>
+
+<main id="top">
+    <section class="museum-hero" aria-labelledby="hero-title">
+      <div class="museum-wrap hero-grid">
+        <div>
+          <div class="eyebrow">Research 01 | The History of Artificial Intelligence</div>
+          <h1 id="hero-title">The Evolution <span>of AI</span></h1>
+          <p class="hero-subtitle">From a Question to a Revolution.</p>
+          <p class="hero-copy">
+            From the earliest theories of machine intelligence to the generative AI systems
+            shaping our modern world.
+          </p>
+          <a class="hero-button" href="#timeline">Explore the journey <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="A museum-style illustration of an early computer">
+          <span class="floating-year floating-year--one">1936</span>
+          <span class="floating-year floating-year--two">1956</span>
+          <span class="floating-year floating-year--three">2017</span>
+          <div class="computer-window">
+            <div class="computer-window__bar"><span>ARCHIVE TERMINAL</span><span>AI / 001</span></div>
+            <div class="computer-screen">
+              <div><strong>Can machines think?</strong><span>INQUIRY LOGGED · 1950</span></div>
+            </div>
+          </div>
+          <span class="hero-caption">A digital museum of artificial intelligence</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--light" id="thinking" aria-labelledby="thinking-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">01 / THE QUESTION</span>
+          <div>
+            <h2 id="thinking-title">Can machines think?</h2>
+            <p>
+              Artificial Intelligence is the field of building computer systems that perform
+              tasks associated with abilities such as learning, reasoning, language, perception,
+              and decision-making. Philosophers and mathematicians asked whether a machine
+              could do more than follow fixed instructions.
+            </p>
+          </div>
+        </header>
+
+        <div class="split-panel" role="group" aria-label="Compare traditional computing and artificial intelligence">
+          <button class="system-choice" type="button" data-system="traditional" aria-pressed="true">
+            <small>System A / Traditional computing</small>
+            <h3>Follow the instructions</h3>
+            <p>Executes predefined instructions, needs new programming when conditions change,
+              and is limited when a problem contains uncertainty. Example: a calculator.</p>
+          </button>
+          <button class="system-choice" type="button" data-system="ai" aria-pressed="false">
+            <small>System B / Artificial intelligence</small>
+            <h3>Learn the patterns</h3>
+            <p>Can learn patterns from data, adapt to new information, and work with probabilities.
+              Examples: voice assistants and machine translation.</p>
+          </button>
+        </div>
+
+        <div class="comparison-result" id="comparisonResult" aria-live="polite">
+          <strong>Traditional computing:</strong> People specify the rules; the computer executes them.
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--sand" id="foundations" aria-labelledby="foundations-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">02 / THE FOUNDATIONS</span>
+          <div>
+            <h2 id="foundations-title">The minds behind the machine</h2>
+            <p>Ideas in mathematics and computer science helped turn the question of machine intelligence into a research program.</p>
+          </div>
+        </header>
+
+        <div class="turing-layout">
+          <figure class="portrait-image">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_(1951).jpg?width=800" alt="Portrait photograph of Alan Turing, taken on 29 March 1951" loading="lazy">
+            <figcaption>Alan Turing, 1951 · Elliott &amp; Fry · Public Domain Mark. <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg" target="_blank" rel="noopener noreferrer">Image source</a></figcaption>
+          </figure>
+          <article class="turing-copy">
+            <h3>Alan Turing</h3>
+            <p>
+              Turing described a theoretical computing machine in 1936. In his 1950 paper
+              “Computing Machinery and Intelligence,” he proposed a practical conversation-based
+              question that became known as the Turing Test: could an evaluator distinguish
+              a machine’s written replies from a person’s?
+              <sup><a href="#ref-1">[1]</a></sup>
+            </p>
+          </article>
+        </div>
+
+        <div class="simulation" aria-labelledby="turing-sim-title">
+          <h3 id="turing-sim-title">Try an illustrative Turing Test</h3>
+          <p>Read the two example responses and choose the one you think sounds machine-written.</p>
+          <div class="simulation-options" role="group" aria-label="Choose a response">
+            <button class="response-option" type="button" data-response="a" aria-pressed="false">
+              <small>Response A</small>
+              “I enjoy rainy afternoons because they make a good excuse to stay in and read.”
+            </button>
+            <button class="response-option" type="button" data-response="b" aria-pressed="false">
+              <small>Response B</small>
+              “Rain is water falling from clouds. People may prefer indoor activities during rain.”
+            </button>
+          </div>
+          <div class="simulation-result" id="turingResult" aria-live="polite"></div>
+          <p class="disclaimer">
+            Educational illustration only—not an actual scientific Turing Test. Both responses are written examples;
+            the exercise cannot establish whether a real person or machine produced a response.
+          </p>
+        </div>
+
+        <header class="section-heading reveal" style="margin-top:54px">
+          <span class="section-kicker">DARTMOUTH / 1956</span>
+          <div>
+            <h2>The conference that named a field</h2>
+            <p>
+              The 1955 proposal for a Dartmouth summer research project helped establish the
+              1956 gathering as a formative moment in Artificial Intelligence research.
+              <sup><a href="#ref-2">[2]</a></sup>
+            </p>
+          </div>
+        </header>
+
+        <figure class="archive-feature-image reveal">
+          <img src="https://dartmouthalumnimagazine.com/sites/default/files/styles/hero_small/public/ai_scientists%402x.png?h=2134602a&amp;itok=1iUWq-vP" alt="Scientists associated with the 1956 Dartmouth Research Conference" loading="lazy">
+          <figcaption>Scientists associated with the Dartmouth Research Conference, 1956 · Photograph credited to Margaret Minsky · <a href="https://dartmouthalumnimagazine.com/articles/birth-artificial-intelligence" target="_blank" rel="noopener noreferrer">Dartmouth Alumni Magazine source</a>.</figcaption>
+        </figure>
+
+        <div class="profile-grid">
+          <article class="archive-card">
+            <button class="profile-button" aria-expanded="false"><strong>John McCarthy</strong><small>Researcher profile +</small></button>
+            <div class="profile-detail">Coined the term “Artificial Intelligence” in the Dartmouth proposal and helped organize the summer project.</div>
+          </article>
+          <article class="archive-card">
+            <button class="profile-button" aria-expanded="false"><strong>Marvin Minsky</strong><small>Researcher profile +</small></button>
+            <div class="profile-detail">A prominent early AI researcher who contributed to the development of the field and its institutions.</div>
+          </article>
+          <article class="archive-card">
+            <button class="profile-button" aria-expanded="false"><strong>Allen Newell</strong><small>Researcher profile +</small></button>
+            <div class="profile-detail">Worked with Herbert Simon on early programs for symbolic reasoning and problem-solving.</div>
+          </article>
+          <article class="archive-card">
+            <button class="profile-button" aria-expanded="false"><strong>Herbert Simon</strong><small>Researcher profile +</small></button>
+            <div class="profile-detail">A researcher in decision-making and symbolic problem-solving, closely associated with early AI work.</div>
+          </article>
+          <article class="archive-card">
+            <button class="profile-button" aria-expanded="false"><strong>Frank Rosenblatt</strong><small>Researcher profile +</small></button>
+            <div class="profile-detail">Developed the Perceptron, an early model in the history of neural-network research.</div>
+          </article>
+          <article class="archive-card">
+            <button class="profile-button" aria-expanded="false"><strong>Claude Shannon</strong><small>Researcher profile +</small></button>
+            <div class="profile-detail">A foundational information theorist and co-author of the proposal for the Dartmouth summer project.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--dark" id="timeline" aria-labelledby="timeline-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">03 / THE ARCHIVE</span>
+          <div>
+            <h2 id="timeline-title">A journey through time</h2>
+            <p>Explore milestones that shaped Artificial Intelligence. Select an era or event; use the controls to move through the archive.</p>
+          </div>
+        </header>
+
+        <div class="timeline-controls" role="group" aria-label="Filter timeline by historical era">
+          <button class="era-select" data-era="all" aria-pressed="true">All eras</button>
+          <button class="era-select" data-era="early">Early Foundations</button>
+          <button class="era-select" data-era="boom">The First AI Boom</button>
+          <button class="era-select" data-era="winters">Expert Systems &amp; AI Winters</button>
+          <button class="era-select" data-era="ml">Rise of Machine Learning</button>
+          <button class="era-select" data-era="deep">Deep Learning Revolution</button>
+          <button class="era-select" data-era="gen">Generative AI Era</button>
+        </div>
+
+        <div class="timeline-list" id="timelineList" aria-label="Historical events"></div>
+        <div class="timeline-progress" role="progressbar" aria-label="Journey through the timeline" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1">
+          <div class="timeline-progress__bar" id="timelineProgress"></div>
+        </div>
+
+        <article class="event-panel" id="eventPanel" aria-live="polite">
+          <div>
+            <span class="event-panel__date" id="eventDate"></span>
+            <h3 id="eventTitle"></h3>
+            <p id="eventText"></p>
+          </div>
+          <div class="event-image-placeholder" id="eventImage"></div>
+        </article>
+
+        <div class="timeline-nav">
+          <button type="button" id="previousEvent">← Previous event</button>
+          <button type="button" id="nextEvent">Next event →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--light" id="breakthroughs" aria-labelledby="breakthroughs-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">04 / EXHIBITIONS</span>
+          <div>
+            <h2 id="breakthroughs-title">Moments that changed everything</h2>
+            <p>Explore landmark systems and shifts in the kinds of tasks computers could perform.</p>
+          </div>
+        </header>
+
+        <div class="breakthrough-grid">
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Deep Blue · 1997</strong><small>Chess / Exhibition card +</small>
+              <img class="exhibition-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Deep_Blue.jpg?width=700" alt="Deep Blue, the IBM chess computer, at the Computer History Museum" loading="lazy"><div class="chess-board" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </button>
+            <div class="expand-detail">IBM’s Deep Blue defeated world chess champion Garry Kasparov in a six-game match in 1997, a landmark in public discussion of computer chess and strategic search. <sup><a href="#ref-8">[8]</a></sup></div>
+          </article>
+
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>AlphaGo · 2016</strong><small>Go / Exhibition card +</small>
+              <img class="exhibition-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Se-Dol_-_2016_(cropped).jpg?width=700" alt="Lee Se-dol in 2016, the year of his match against AlphaGo" loading="lazy"><div class="go-board" aria-hidden="true"><span></span></div>
+            </button>
+            <div class="expand-detail">DeepMind’s AlphaGo defeated Lee Sedol in a five-game match. The system combined deep neural networks with search techniques. <sup><a href="#ref-5">[5]</a></sup></div>
+          </article>
+
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Large language models</strong><small>GPT · BERT · LLaMA / Exhibition card +</small></button>
+            <div class="expand-detail">Large language models learn from text and can support tasks such as generating, classifying, translating, and summarizing language. GPT, BERT, and LLaMA are examples of model families; their capabilities and designs differ.</div>
+          </article>
+
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Generative AI</strong><small>Text · Image · Audio / Exhibition card +</small></button>
+            <div class="expand-detail">Generative systems create new content from prompts or other inputs. Text and image tools have found applications in education, media, design, and marketing, alongside questions about accuracy, attribution, and responsible use.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--sand" id="forces" aria-labelledby="forces-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">05 / THE DRIVERS</span>
+          <div>
+            <h2 id="forces-title">The forces behind the revolution</h2>
+            <p>Open each exhibit to see how infrastructure, data, and research advances helped AI develop.</p>
+          </div>
+        </header>
+
+        <div class="force-grid">
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Computing power</strong><small>Processors &amp; GPUs +</small><div class="force-diagram" aria-hidden="true"><span></span><span></span><span></span> PROCESS</div></button>
+            <div class="expand-detail">More capable processors, including GPUs, made it practical to perform the large numbers of calculations needed to train many neural networks.</div>
+          </article>
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Big data</strong><small>More examples +</small><div class="force-diagram" aria-hidden="true"><span></span><span></span><span></span> DATA</div></button>
+            <div class="expand-detail">Large digital datasets provided examples from which statistical and machine-learning systems could identify patterns. Data quality and representation remain important.</div>
+          </article>
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Better algorithms</strong><small>Methods &amp; architectures +</small><div class="force-diagram" aria-hidden="true"><span></span><span></span><span></span> MODEL</div></button>
+            <div class="expand-detail">Research advanced from hand-written rules to machine learning, deep learning, and architectures such as Transformers, each suited to different tasks.</div>
+          </article>
+          <article class="archive-card">
+            <button class="expand-card" aria-expanded="false"><strong>Computing infrastructure</strong><small>Cloud computing +</small><div class="force-diagram" aria-hidden="true"><span></span><span></span><span></span> CLOUD</div></button>
+            <div class="expand-detail">Cloud services made scalable computing resources more accessible, helping research teams train and deploy systems without owning every part of the underlying infrastructure.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--dark" id="conclusion" aria-labelledby="conclusion-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">06 / THE THROUGH-LINE</span>
+          <div>
+            <h2 id="conclusion-title">From theory to everyday reality</h2>
+            <p>AI moved from a theoretical question to a scientific field, then through multiple approaches and generations of technology.</p>
+          </div>
+        </header>
+
+        <div class="progression" aria-label="The development of artificial intelligence">
+          <span>Theoretical ideas</span><b>→</b>
+          <span>Scientific field</span><b>→</b>
+          <span>Expert systems</span><b>→</b>
+          <span>Machine learning</span><b>→</b>
+          <span>Deep learning</span><b>→</b>
+          <span>Generative AI</span>
+        </div>
+
+        <div class="turning-point">
+          <strong>2017 · Transformer architecture</strong>
+          The paper “Attention Is All You Need” introduced the Transformer architecture.
+          It became influential in modern language processing and helped shape many later
+          language-model systems. <sup><a href="#ref-3">[3]</a></sup>
+        </div>
+
+        <div class="question-reveal">
+          <h3>Will Artificial Intelligence ever achieve general intelligence comparable to human intelligence?</h3>
+          <button type="button" id="revealConclusion" aria-expanded="false">Reveal a concluding thought</button>
+          <div class="answer-reveal" id="conclusionThought">
+            There is no settled answer. Today’s AI systems can be highly capable at particular tasks,
+            but whether machines will achieve broad, human-comparable general intelligence remains
+            an open scientific and philosophical question.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--dark" id="gallery" aria-labelledby="gallery-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">07 / VISUAL ARCHIVE</span>
+          <div>
+            <h2 id="gallery-title">The historical image gallery</h2>
+            <p>
+              Explore selected historical photographs and visual explainers. Each archival photograph links to its source and includes an image credit.
+            </p>
+          </div>
+        </header>
+
+        <div class="gallery-grid">
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Alan Turing" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_(1951).jpg?width=800" data-credit="Elliott &amp; Fry · 1951 · Public Domain Mark" data-source="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_(1951).jpg?width=800" alt="Alan Turing portrait" loading="lazy"><strong>Alan Turing</strong><small>1951 · Elliott &amp; Fry · Public Domain Mark</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Dartmouth Conference, 1956" data-image="https://dartmouthalumnimagazine.com/sites/default/files/styles/hero_small/public/ai_scientists%402x.png?h=2134602a&amp;itok=1iUWq-vP" data-credit="Margaret Minsky · Dartmouth Alumni Magazine" data-source="https://dartmouthalumnimagazine.com/articles/birth-artificial-intelligence"><img src="https://dartmouthalumnimagazine.com/sites/default/files/styles/hero_small/public/ai_scientists%402x.png?h=2134602a&amp;itok=1iUWq-vP" alt="Scientists associated with the Dartmouth Research Conference" loading="lazy"><strong>Dartmouth Conference</strong><small>1956 · Photo: Margaret Minsky</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Deep Blue, 1997" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Deep_Blue.jpg?width=700" data-credit="James the photographer · CC BY 2.0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Deep_Blue.jpg?width=700" alt="Deep Blue, the IBM chess computer" loading="lazy"><strong>Deep Blue, 1997</strong><small>1997 · IBM chess computer</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Lee Se-dol, 2016" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Se-Dol_-_2016_(cropped).jpg?width=700" data-credit="LG Electronics · CC BY 2.0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Lee_Se-Dol_-_2016_(cropped).jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Se-Dol_-_2016_(cropped).jpg?width=700" alt="Lee Se-dol, who played AlphaGo in March 2016" loading="lazy"><strong>Lee Se-dol, 2016</strong><small>2016 · AlphaGo match</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="ENIAC, 1946" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Eniac.jpg?width=700" data-credit="U.S. Army photo · Public domain · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Eniac.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eniac.jpg?width=700" alt="Programmers working on the ENIAC computer" loading="lazy"><strong>ENIAC, 1946</strong><small>Early computing · U.S. Army</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Mark I Perceptron" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/330-PSA-80-60_(USN_710739)_(20897323365).jpg?width=700" data-credit="U.S. Navy · Public Domain Mark · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/330-PSA-80-60_(USN_710739)_(20897323365).jpg?width=700" alt="The Mark I Perceptron, an early learning machine" loading="lazy"><strong>Mark I Perceptron</strong><small>1958 · Cornell Aeronautical Laboratory</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Shakey the robot" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg?width=700" data-credit="SRI International · Computer History Museum · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SRI_Shakey_robot%2C_1969%2C_Computer_History_Museum.jpg?width=700" alt="Shakey, the first mobile robot able to reason about its actions" loading="lazy"><strong>Shakey the robot</strong><small>1966–1972 · SRI International</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="IBM 702" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/BRL61-IBM_702.jpg?width=700" data-credit="U.S. Army · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:BRL61-IBM_702.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/BRL61-IBM_702.jpg?width=700" alt="The IBM 702, an early mainframe computer" loading="lazy"><strong>IBM 702</strong><small>Early business computer · U.S. Army</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Gakutensoku, 1928" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Gakutensokuold.jpg?width=700" data-credit="Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Gakutensokuold.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gakutensokuold.jpg?width=700" alt="Gakutensoku, an early Japanese robot built in 1928" loading="lazy"><strong>Gakutensoku, 1928</strong><small>Early robot · Japan</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="Self-driving car" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Google_self_driving_car_at_the_Googleplex.jpg?width=700" data-credit="Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Google_self_driving_car_at_the_Googleplex.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_self_driving_car_at_the_Googleplex.jpg?width=700" alt="A Google self-driving car at the Googleplex" loading="lazy"><strong>Self-driving car</strong><small>AI in the real world · Google</small></button>
+          <button class="gallery-item gallery-photo" type="button" data-gallery="ENIAC today" data-image="https://commons.wikimedia.org/wiki/Special:FilePath/ENIAC_Penn1.jpg?width=700" data-credit="CC BY-SA 3.0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:ENIAC_Penn1.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ENIAC_Penn1.jpg?width=700" alt="Preserved ENIAC panels at the University of Pennsylvania" loading="lazy"><strong>ENIAC today</strong><small>Preserved panels · University of Pennsylvania</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section museum-section--dark" id="references" aria-labelledby="references-title">
+      <div class="museum-wrap">
+        <header class="section-heading reveal">
+          <span class="section-kicker">08 / BIBLIOGRAPHY</span>
+          <div>
+            <h2 id="references-title">The sources behind the history</h2>
+            <p>All eight references from the supplied research are included below. Links are provided where a publication or institutional source can be identified.</p>
+          </div>
+        </header>
+
+        <ol class="references">
+          <li class="reference" id="ref-1"><p>Turing, A. M. (1950). “Computing Machinery and Intelligence.” <em>Mind, 59</em>(236), 433–460. <a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/mind/LIX.236.433</a></p></li>
+          <li class="reference" id="ref-2"><p>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (1955). “A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.” <a href="https://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf" target="_blank" rel="noopener noreferrer">Stanford-hosted copy of the proposal</a>.</p></li>
+          <li class="reference" id="ref-3"><p>Vaswani, A., et al. (2017). “Attention Is All You Need.” <em>Advances in Neural Information Processing Systems, 30</em>. <a href="https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html" target="_blank" rel="noopener noreferrer">NeurIPS paper page</a>.</p></li>
+          <li class="reference" id="ref-4"><p>Russell, S., &amp; Norvig, P. (2020). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson.</p></li>
+          <li class="reference" id="ref-5"><p>Silver, D., et al. (2016). “Mastering the game of Go with deep neural networks and tree search.” <em>Nature, 529</em>, 484–489. <a href="https://doi.org/10.1038/nature16961" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/nature16961</a>.</p></li>
+          <li class="reference" id="ref-6"><p>Brown, T., et al. (2020). “Language Models are Few-Shot Learners.” <em>NeurIPS</em>. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">arXiv:2005.14165</a>.</p></li>
+          <li class="reference" id="ref-7"><p>Stanford University, Institute for Human-Centered Artificial Intelligence. <em>AI Index Report 2024.</em> <a href="https://hai.stanford.edu/ai-index/2024-ai-index-report" target="_blank" rel="noopener noreferrer">Official Stanford HAI report page</a>.</p></li>
+          <li class="reference" id="ref-8"><p>IBM. <em>Deep Blue History.</em> IBM Archives. The supplied reference does not include a specific archive URL; no unverified link has been added.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+<footer class="sx-footer">
+  <div class="sx-footer__inner">
+    <div class="sx-footer__grid">
+      <div class="sx-footer__col sx-footer__logo"><a href="index.html" aria-label="AI Evolution &amp; Limits — Home"><img src="assets/img/logo.png" alt="AI Evolution &amp; Limits logo" width="210" height="140" loading="lazy"></a></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Students</h2><ul class="sx-footer__list"><li>Haneen Amr</li><li>Mariam Mohamed</li><li>Mayar Mohamed</li><li>Maram Eyhab</li><li>Malak Ayman</li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Research titles</h2><ul class="sx-footer__list"><li><span class="sx-owner">Haneen Amr</span><a class="sx-title-link" href="research-01.html">The Evolution of Artificial Intelligence</a></li><li><span class="sx-owner">Mariam Mohamed</span><a class="sx-title-link" href="research-02.html">Types and Technologies of Artificial Intelligence</a></li><li><span class="sx-owner">Mayar Mohamed</span><a class="sx-title-link" href="research-03.html">How Artificial Intelligence Learns</a></li><li><span class="sx-owner">Maram Eyhab</span><a class="sx-title-link" href="research-04.html">Does Artificial Intelligence Truly Understand?</a></li><li><span class="sx-owner">Malak Ayman</span><a class="sx-title-link" href="research-05.html">Future Capabilities and Limits of Artificial Intelligence</a></li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Supervision</h2><ul class="sx-footer__list sx-footer__list--plain">
+        <li><span class="sx-footer__label">The teacher</span><strong class="sx-name">Tagreed Said</strong></li>
+        <li><span class="sx-footer__label">School principal</span><strong class="sx-name">Shaimaa Abdel Aziz</strong></li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">School details</h2><ul class="sx-footer__list sx-footer__list--plain">
+        <li><span class="sx-footer__label">School name</span><strong class="sx-name">Bint El Seddik Official Language School</strong></li>
+        <li><span class="sx-footer__label">Educational administration</span><strong class="sx-name">Sheikh Zayed Educational Administration</strong></li></ul>
+        <div class="sx-ministry"><img src="assets/img/ministry-logo.png" alt="Ministry of Education and Technical Education logo" width="110" height="110" loading="lazy"></div></div>
+    </div>
+    <div class="sx-footer__bar"><span>AI Evolution &amp; Limits · A collaborative school research project</span><a href="#top-of-page" data-top>Back to top ↑</a></div>
+  </div>
+</footer>
+
+
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox__panel">
+      <button class="lightbox__close" type="button" id="closeLightbox" aria-label="Close image details">Close ×</button>
+      <div class="lightbox__image">
+        <img id="lightboxImage" src="" alt="" hidden>
+        <p id="lightboxCredit"></p>
+        <a id="lightboxSource" href="#" target="_blank" rel="noopener noreferrer">Open original source</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+
+  <script>
+    "use strict";
+
+    const root = document.getElementById("research-1");
+
+    // Traditional computing / AI comparison.
+    const comparisonCopy = {
+      traditional: "<strong>Traditional computing:</strong> People specify the rules; the computer executes them.",
+      ai: "<strong>Artificial Intelligence:</strong> A system can infer patterns from examples and use them to respond to new information."
+    };
+
+    root.querySelectorAll("[data-system]").forEach((button) => {
+      button.addEventListener("click", () => {
+        root.querySelectorAll("[data-system]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        root.querySelector("#comparisonResult").innerHTML = comparisonCopy[button.dataset.system];
+      });
+    });
+
+    // Illustrative Turing Test interaction.
+    root.querySelectorAll("[data-response]").forEach((button) => {
+      button.addEventListener("click", () => {
+        root.querySelectorAll("[data-response]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        root.querySelector("#turingResult").textContent =
+          button.dataset.response === "b"
+            ? "You selected Response B. The deliberately concise style may seem machine-like, but style alone cannot reliably identify who wrote a response."
+            : "You selected Response A. Its personal tone may seem human-like, but style alone cannot reliably identify who wrote a response.";
+      });
+    });
+
+    // Expandable researcher profiles and exhibition cards.
+    root.querySelectorAll(".profile-button, .expand-card").forEach((button) => {
+      button.addEventListener("click", () => {
+        const panel = button.parentElement.querySelector(".profile-detail, .expand-detail");
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!open));
+        panel.classList.toggle("is-open", !open);
+        panel.style.display = open ? "none" : "block";
+        const label = button.querySelector("small");
+        if (label) {
+          label.textContent = open
+            ? label.textContent.replace("−", "+")
+            : label.textContent.replace("+", "−");
+        }
+      });
+    });
+
+    // Timeline data, event selection, era filter, and previous/next controls.
+    const events = [
+      { date: "1936", title: "The Turing Machine", era: "early", eraName: "Early Foundations", text: "Alan Turing described a theoretical computing machine that helped formalize what it means for a machine to carry out a computation.", image: "Historical document or diagram placeholder · verify source and attribution." },
+      { date: "1950", title: "Computing Machinery and Intelligence", era: "early", eraName: "Early Foundations", text: "Turing published his paper and proposed the imitation game, later widely known as the Turing Test, as a way to discuss machine intelligence.", image: "Original paper / verified portrait placeholder · add attribution." },
+      { date: "1956", title: "The Dartmouth Conference", era: "boom", eraName: "The First AI Boom", text: "The Dartmouth summer project helped establish Artificial Intelligence as a named research field. The proposal was written in 1955; the workshop took place in 1956.", image: "Dartmouth archive photograph placeholder · verify date, people, and rights." },
+      { date: "1966", title: "ELIZA", era: "boom", eraName: "The First AI Boom", text: "Joseph Weizenbaum’s ELIZA program used pattern matching to simulate a text conversation, demonstrating how a simple program could create an impression of dialogue.", image: "ELIZA interface or original documentation placeholder · add source." },
+      { date: "1974–1980", title: "The First AI Winter", era: "winters", eraName: "Expert Systems and AI Winters", text: "A period of reduced funding and interest followed unmet expectations and technical limits. The term “AI winter” describes a broader decline in support.", image: "Archive document placeholder · add a verified source." },
+      { date: "1987–1993", title: "The Second AI Winter", era: "winters", eraName: "Expert Systems and AI Winters", text: "Interest and investment again fell as expert systems proved costly to maintain and specialized AI hardware markets contracted.", image: "Historical computing image placeholder · add a verified archive credit." },
+      { date: "1997", title: "Deep Blue defeats Kasparov", era: "ml", eraName: "The Rise of Machine Learning", text: "IBM’s Deep Blue defeated Garry Kasparov in a six-game match, becoming a highly visible milestone in computer chess and strategic search.", image: "IBM / match photograph placeholder · verify image rights and attribution." },
+      { date: "2012", title: "AlexNet and deep learning", era: "deep", eraName: "The Deep Learning Revolution", text: "AlexNet achieved a landmark result in the ImageNet image-recognition competition, drawing renewed attention to deep neural networks and GPU-assisted training.", image: "AlexNet diagram or paper figure placeholder · cite original publication." },
+      { date: "2016", title: "AlphaGo defeats Lee Sedol", era: "deep", eraName: "The Deep Learning Revolution", text: "DeepMind’s AlphaGo won its match against Lee Sedol, demonstrating the strength of neural networks combined with search in the game of Go.", image: "Match image placeholder · verify source and licensing." },
+      { date: "2017", title: "The Transformer architecture", era: "deep", eraName: "The Deep Learning Revolution", text: "The paper “Attention Is All You Need” introduced the Transformer architecture, which became influential in language processing and later generative AI systems.", image: "Transformer diagram placeholder · credit the original paper." },
+      { date: "2020", title: "GPT-3", era: "gen", eraName: "The Generative AI Era", text: "GPT-3 demonstrated large-scale few-shot language modeling, showing that one model could perform varied text tasks from examples and instructions.", image: "Original paper figure placeholder · Brown et al. (2020)." },
+      { date: "2022", title: "ChatGPT becomes widely accessible", era: "gen", eraName: "The Generative AI Era", text: "The public release of ChatGPT brought conversational generative AI to a broad audience and accelerated public discussion of its uses and limitations.", image: "Product-history image placeholder · use an official, dated source." }
+    ];
+
+    const eventImages = {
+      "1950": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_(1951).jpg?width=800", alt: "Alan Turing portrait, 1951", credit: "Elliott & Fry · Public Domain Mark", href: "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg" },
+      "1956": { src: "https://dartmouthalumnimagazine.com/sites/default/files/styles/hero_small/public/ai_scientists%402x.png?h=2134602a&itok=1iUWq-vP", alt: "Scientists associated with the Dartmouth Research Conference", credit: "Margaret Minsky · Dartmouth Alumni Magazine", href: "https://dartmouthalumnimagazine.com/articles/birth-artificial-intelligence" },
+      "1997": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Deep_Blue.jpg?width=700", alt: "Archival image from the Kasparov versus Deep Blue match", credit: "Najlah Feanny / Corbis · Computer History Museum", href: "https://www.computerhistory.org/chess/stl-431e1a07b22e1/" },
+      "2016": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Se-Dol_-_2016_(cropped).jpg?width=700", alt: "AlphaGo challenge match image", credit: "Google DeepMind", href: "https://blog.google/innovation-and-ai/products/alphagos-ultimate-challenge/" }
+    };
+
+    const timelineList = root.querySelector("#timelineList");
+    const eventPanel = root.querySelector("#eventPanel");
+    const progressBar = root.querySelector("#timelineProgress");
+    const progress = root.querySelector(".timeline-progress");
+    let selectedIndex = 0;
+    let activeEra = "all";
+
+    function visibleEvents() {
+      return events
+        .map((event, index) => ({ event, index }))
+        .filter(({ event }) => activeEra === "all" || event.era === activeEra);
+    }
+
+    function renderTimeline() {
+      const shown = visibleEvents();
+      timelineList.replaceChildren();
+
+      shown.forEach(({ event, index }) => {
+        const button = document.createElement("button");
+        button.className = "timeline-event";
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(index === selectedIndex));
+        button.innerHTML = `<strong>${event.date}</strong><span>${event.title}</span>`;
+        button.addEventListener("click", () => {
+          selectedIndex = index;
+          renderTimeline();
+        });
+        timelineList.appendChild(button);
+      });
+
+      const event = events[selectedIndex];
+      root.querySelector("#eventDate").textContent = `${event.date} · ${event.eraName}`;
+      root.querySelector("#eventTitle").textContent = event.title;
+      root.querySelector("#eventText").textContent = event.text;
+      const eventImageBox = root.querySelector("#eventImage");
+      eventImageBox.replaceChildren();
+      const archiveImage = eventImages[event.date];
+      const figure = document.createElement("figure");
+      const image = document.createElement("img");
+      image.className = "timeline-artwork";
+      image.alt = archiveImage ? archiveImage.alt : `${event.title} — illustrated historical milestone`;
+      image.loading = "lazy";
+
+      // Every milestone gets a visual. If an archive image is unavailable,
+      // use a self-contained illustration so the image area is never blank.
+      const artworkPalette = {
+        "1936": ["TURING MACHINE", "1936", "INPUT  →  RULES  →  OUTPUT"],
+        "1950": ["IMITATION GAME", "1950", "CAN A MACHINE THINK?"],
+        "1956": ["DARTMOUTH", "1956", "ARTIFICIAL INTELLIGENCE"],
+        "1966": ["ELIZA", "1966", "PATTERN  /  RESPONSE"],
+        "1974–1980": ["AI WINTER", "1974—1980", "EXPECTATIONS  /  REALITY"],
+        "1987–1993": ["SECOND AI WINTER", "1987—1993", "EXPERT SYSTEMS"],
+        "1997": ["DEEP BLUE", "1997", "HUMAN  VS  MACHINE"],
+        "2012": ["ALEXNET", "2012", "NEURAL NETWORKS"],
+        "2016": ["ALPHAGO", "2016", "GO  /  SEARCH  /  LEARNING"],
+        "2017": ["TRANSFORMER", "2017", "ATTENTION IS ALL YOU NEED"],
+        "2020": ["GPT-3", "2020", "FEW-SHOT LANGUAGE MODEL"],
+        "2022": ["CHATGPT", "2022", "GENERATIVE AI FOR EVERYONE"]
+      };
+      const art = artworkPalette[event.date] || [event.title.toUpperCase(), event.date, "AI HISTORY ARCHIVE"];
+      const safe = (value) => String(value).replace(/[&<>"]/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+      }[char]));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#17110f"/><stop offset="1" stop-color="#563326"/>
+          </linearGradient>
+          <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M36 0H0V36" fill="none" stroke="#e8cab3" stroke-opacity=".10"/>
+          </pattern>
+        </defs>
+        <rect width="960" height="540" fill="url(#bg)"/>
+        <rect width="960" height="540" fill="url(#grid)"/>
+        <circle cx="770" cy="160" r="118" fill="none" stroke="#c6907c" stroke-opacity=".42" stroke-width="2"/>
+        <circle cx="770" cy="160" r="78" fill="none" stroke="#e8cab3" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M610 160H930M770 0V320M680 70L860 250M860 70L680 250" stroke="#e8cab3" stroke-opacity=".24" stroke-width="2"/>
+        <rect x="64" y="64" width="7" height="412" fill="#c6907c"/>
+        <text x="100" y="132" fill="#e8cab3" font-family="Arial,sans-serif" font-size="22" letter-spacing="7">AI EVOLUTION ARCHIVE</text>
+        <text x="100" y="270" fill="#f8f1eb" font-family="Georgia,serif" font-size="66" font-weight="bold">${safe(art[0])}</text>
+        <text x="100" y="365" fill="#d9a88e" font-family="Arial,sans-serif" font-size="58">${safe(art[1])}</text>
+        <path d="M100 405H560" stroke="#c6907c" stroke-width="2"/>
+        <text x="100" y="452" fill="#e8cab3" font-family="Arial,sans-serif" font-size="20" letter-spacing="3">${safe(art[2])}</text>
+        <text x="895" y="495" text-anchor="end" fill="#e8cab3" fill-opacity=".65" font-family="Arial,sans-serif" font-size="15">RESEARCH 01</text>
+      </svg>`;
+      const fallbackSrc = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+
+      if (archiveImage) {
+        image.src = archiveImage.src;
+        image.addEventListener("error", () => {
+          image.src = fallbackSrc;
+          image.dataset.fallback = "true";
+        }, { once: true });
+      } else {
+        image.src = fallbackSrc;
+        image.dataset.fallback = "true";
+      }
+
+      const caption = document.createElement("figcaption");
+      if (archiveImage) {
+        caption.textContent = archiveImage.credit + " · ";
+        const sourceLink = document.createElement("a");
+        sourceLink.href = archiveImage.href;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Original image source";
+        caption.appendChild(sourceLink);
+      } else {
+        caption.textContent = "Original historical milestone · illustrated archive visual";
+      }
+      figure.append(image, caption);
+      eventImageBox.appendChild(figure);
+
+      eventPanel.classList.remove("event-panel");
+      void eventPanel.offsetWidth;
+      eventPanel.classList.add("event-panel");
+
+      const percent = events.length > 1 ? (selectedIndex / (events.length - 1)) * 100 : 0;
+      progressBar.style.width = `${percent}%`;
+      progress.setAttribute("aria-valuemax", String(events.length));
+      progress.setAttribute("aria-valuenow", String(selectedIndex + 1));
+    }
+
+    root.querySelectorAll("[data-era]").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeEra = button.dataset.era;
+        root.querySelectorAll("[data-era]").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        if (activeEra !== "all" && events[selectedIndex].era !== activeEra) {
+          const firstMatch = events.findIndex((event) => event.era === activeEra);
+          if (firstMatch >= 0) selectedIndex = firstMatch;
+        }
+        renderTimeline();
+      });
+    });
+
+    root.querySelector("#previousEvent").addEventListener("click", () => {
+      selectedIndex = (selectedIndex - 1 + events.length) % events.length;
+      activeEra = "all";
+      root.querySelector('[data-era="all"]').setAttribute("aria-pressed", "true");
+      renderTimeline();
+    });
+
+    root.querySelector("#nextEvent").addEventListener("click", () => {
+      selectedIndex = (selectedIndex + 1) % events.length;
+      activeEra = "all";
+      root.querySelector('[data-era="all"]').setAttribute("aria-pressed", "true");
+      renderTimeline();
+    });
+
+    renderTimeline();
+
+    // Conclusion reveal.
+    const conclusionButton = root.querySelector("#revealConclusion");
+    conclusionButton.addEventListener("click", () => {
+      const answer = root.querySelector("#conclusionThought");
+      const open = conclusionButton.getAttribute("aria-expanded") === "true";
+      conclusionButton.setAttribute("aria-expanded", String(!open));
+      answer.classList.toggle("is-open", !open);
+      conclusionButton.textContent = open ? "Reveal a concluding thought" : "Hide concluding thought";
+    });
+
+    // Gallery lightbox. Tiles deliberately remain placeholders until sourced images are supplied.
+    const lightbox = root.querySelector("#galleryLightbox");
+    const lightboxTitle = root.querySelector("#lightboxTitle");
+    const lightboxImage = root.querySelector("#lightboxImage");
+    const lightboxCredit = root.querySelector("#lightboxCredit");
+    const lightboxSource = root.querySelector("#lightboxSource");
+    const closeLightbox = root.querySelector("#closeLightbox");
+
+    root.querySelectorAll("[data-gallery]").forEach((button) => {
+      button.addEventListener("click", () => {
+        lightboxTitle.textContent = button.dataset.gallery;
+        lightboxImage.src = button.dataset.image;
+        lightboxImage.alt = button.querySelector("img")?.alt || button.dataset.gallery;
+        lightboxImage.hidden = false;
+        lightboxCredit.textContent = button.dataset.credit || "Historical image";
+        lightboxSource.href = button.dataset.source || "#";
+        lightbox.classList.add("is-open");
+        closeLightbox.focus();
+      });
+    });
+
+    function hideLightbox() {
+      lightbox.classList.remove("is-open");
+    }
+
+    closeLightbox.addEventListener("click", hideLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) hideLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hideLightbox();
+    });
+
+    // Reveal-on-scroll, with a no-observer fallback and reduced-motion support.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const revealItems = root.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window && !reduceMotion.matches) {
+      const observer = new IntersectionObserver((entries, instance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            instance.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/hero-fx.js" defer></script>
+</body>
+</html>

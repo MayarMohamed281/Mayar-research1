@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#461D3A">
+<title>Research 05 | AI Evolution & Limits</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+  --bg:#461D3A;--panel:#502A50;--panel2:#7E2A53;--line:rgba(236,208,236,.22);
+  --text:#ECD0EC;--muted:#D8B8D5;--teal:#BA71A2;--blue:#BA71A2;--gold:#ECD0EC;
+  --shadow:0 24px 70px rgba(25,5,22,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 82% 8%,rgba(126,42,83,.28),transparent 34%),radial-gradient(ellipse at 10% 42%,rgba(186,113,162,.14),transparent 30%),var(--bg);color:var(--text);font-family:'Manrope',sans-serif;line-height:1.85}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(236,208,236,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(236,208,236,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 80%);z-index:-1}
+a{color:inherit}
+.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,88px);border-bottom:1px solid var(--line);background:rgba(70,29,58,.92);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Manrope,'Cairo',sans-serif;font-weight:800;letter-spacing:.2px;direction:ltr}
+.brand-mark{width:37px;height:37px;border:1px solid rgba(186,113,162,.72);border-radius:11px;display:grid;place-items:center;color:var(--teal);font-size:13px;box-shadow:inset 0 0 18px rgba(186,113,162,.15),0 0 22px rgba(186,113,162,.12)}
+.brand-name{font-size:14px;white-space:nowrap}.brand-name span{color:var(--teal)}
+.header-tag{font-size:11px;color:var(--muted);letter-spacing:2px;font-family:Manrope,sans-serif;direction:ltr}
+main{width:min(1160px,calc(100% - 40px));margin:auto}
+.hero{position:relative;overflow:hidden;padding:58px 0 64px;min-height:510px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:34px}
+.hero:before{content:"";position:absolute;inset:22px 0 22px;border:1px solid rgba(236,208,236,.13);border-radius:26px;background:linear-gradient(115deg,rgba(80,42,80,.56),rgba(70,29,58,.12) 58%,rgba(126,42,83,.28));pointer-events:none}
+.hero-copy{position:relative;z-index:2;padding:30px 0 30px 42px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font:700 11px Manrope,sans-serif;letter-spacing:2.4px;direction:ltr;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--teal)}
+.hero h1{font-size:clamp(36px,5vw,65px);line-height:1.04;max-width:650px;margin:22px 0 0;font-weight:800;letter-spacing:-2.8px}
+.hero h1 .title-light{display:block;color:var(--text);font-size:.72em;letter-spacing:-1.8px;margin-top:8px}
+.hero h1 .title-accent{color:var(--teal)}
+.hero p{max-width:520px;color:var(--muted);font-size:14px;margin:24px 0 0;line-height:1.9}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:27px}
+.meta-chip{border:1px solid rgba(236,208,236,.22);background:rgba(80,42,80,.72);padding:7px 12px;border-radius:4px;color:#ECD0EC;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.hero-visual{position:relative;z-index:1;min-height:390px;display:grid;place-items:center;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;width:min(33vw,360px);aspect-ratio:1;border:1px solid rgba(236,208,236,.26);border-radius:50%;box-shadow:0 0 0 28px rgba(186,113,162,.035),0 0 0 58px rgba(186,113,162,.025),inset 0 0 65px rgba(186,113,162,.1)}
+.hero-visual:after{content:"";position:absolute;width:min(24vw,260px);aspect-ratio:1;border:1px dashed rgba(236,208,236,.35);border-radius:50%;animation:orbit 28s linear infinite}
+.hero-core{position:relative;width:190px;height:190px;display:grid;place-items:center;border:1px solid rgba(236,208,236,.55);border-radius:50%;background:radial-gradient(circle,rgba(126,42,83,.82),rgba(70,29,58,.94) 68%);box-shadow:0 0 65px rgba(186,113,162,.22),inset 0 0 35px rgba(236,208,236,.08)}
+.hero-core strong{font-size:70px;letter-spacing:-8px;color:#ECD0EC;font-weight:800;line-height:1}
+.hero-core small{position:absolute;bottom:38px;font-size:8px;letter-spacing:3px;color:#BA71A2}
+.hero-orbit-label{position:absolute;z-index:3;padding:9px 12px;background:#502A50;border:1px solid rgba(236,208,236,.34);color:#ECD0EC;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 12px 30px rgba(20,5,18,.22)}
+.hero-orbit-label b{display:block;color:#BA71A2;font-size:8px;letter-spacing:1.8px;margin-bottom:3px}
+.hero-orbit-label.capability{top:16%;right:2%}
+.hero-orbit-label.limits{bottom:16%;left:1%}
+.hero-orbit-label.future{bottom:8%;right:5%}
+.hero-index{position:absolute;top:7%;left:6%;font-size:9px;letter-spacing:2px;color:rgba(236,208,236,.55);writing-mode:vertical-rl}
+.hero-cross{position:absolute;width:11px;height:11px;border:1px solid #BA71A2;transform:rotate(45deg)}
+.hero-cross.one{top:19%;left:22%}.hero-cross.two{right:13%;bottom:25%;width:7px;height:7px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:38px 0 48px;gap:0}.hero:before{inset:8px 0;border-radius:20px}.hero-copy{padding:28px 24px 8px}.hero h1{font-size:clamp(38px,10vw,56px)}.hero-visual{min-height:310px}.hero-visual:before{width:245px}.hero-visual:after{width:190px}.hero-core{width:145px;height:145px}.hero-core strong{font-size:55px}.hero-core small{bottom:27px}.hero-orbit-label.capability{top:9%;right:0}.hero-orbit-label.limits{bottom:13%;left:0}.hero-orbit-label.future{bottom:3%;right:2%}.hero-index{top:12%;left:2%}}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:52px 0 20px}
+.section-heading h2{font-size:22px;margin:0;font-weight:800}
+.section-heading p{color:var(--muted);font-size:12px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.research-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(80,42,80,.96),rgba(70,29,58,.96));border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:border-color .25s,transform .25s}
+.research-card:hover{border-color:rgba(186,113,162,.55);transform:translateY(-2px)}
+.card-toggle{width:100%;border:0;background:none;color:inherit;text-align:left;padding:22px 23px;display:flex;align-items:center;gap:17px;cursor:pointer;font:inherit}
+.card-number{font:700 12px Manrope,sans-serif;color:var(--teal);border:1px solid rgba(86,214,197,.3);border-radius:10px;width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;direction:ltr}
+.card-title{flex:1}.card-title strong{display:block;font-size:16px}.card-title small{display:block;color:var(--muted);font:500 10px Manrope,sans-serif;letter-spacing:1px;direction:ltr;text-align:left;margin-top:3px}
+.chevron{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--teal);transition:transform .3s}
+.research-card.open .chevron{transform:rotate(180deg)}
+.card-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s ease}
+.research-card.open .card-content{grid-template-rows:1fr}
+.card-inner{overflow:hidden;min-height:0}
+.card-body{padding:0 25px 24px;border-top:1px solid var(--line);color:#ECD0EC;font-size:14px}
+.card-body p{margin:17px 0 0}
+.card-body ul{padding-left:20px;padding-right:0;margin:12px 0 0}
+.card-body li{margin:7px 0}
+.card-body strong{color:#f0f7fb}
+.subhead{color:var(--teal);font-weight:700;margin-top:18px!important}
+.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.data-item{border:1px solid var(--line);background:rgba(70,29,58,.58);padding:13px;border-radius:12px}
+.data-item b{display:block;color:#eaf5f8;font-size:13px}.data-item span{font-size:12px;color:var(--muted)}
+.comparison{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px;overflow:hidden;border-radius:10px}
+.comparison th,.comparison td{padding:11px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison th{background:rgba(126,42,83,.38);color:var(--teal)}
+.comparison td{background:rgba(70,29,58,.42);color:#ECD0EC}
+.note{border-left:2px solid var(--gold);border-right:0;padding:10px 14px;background:rgba(126,42,83,.22);color:#d8d0bd;border-radius:7px;margin-top:17px;font-size:12px}
+.references{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ref{font-size:11px;color:#ECD0EC;border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:rgba(6,19,31,.55)}
+.sx-legacy-footer{border-top:1px solid var(--line);margin-top:70px;padding:28px 20px;text-align:center;color:#D8B8D5;font:11px Manrope,sans-serif;letter-spacing:1px;direction:ltr}
+.reveal{opacity:0;transform:translateY(18px);animation:rise .7s ease forwards}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.header-tag{display:none}.hero{padding-top:62px}.hero-orbit{opacity:.45;left:-190px}.cards{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column;gap:4px}.data-grid{grid-template-columns:1fr}.card-toggle{padding:18px}.card-body{padding:0 19px 20px}.brand-name{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo-header.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/identity.css">
+</head>
+<body data-theme="r5">
+<a id="top-of-page"></a>
+<header class="sx-header">
+  <div class="sx-header__inner">
+    <a class="sx-brand" href="index.html" aria-label="AI Evolution &amp; Limits — back to Home"><img src="assets/img/logo-header.png" alt="AI Evolution &amp; Limits logo" width="72" height="48"></a>
+    <button class="sx-burger" type="button" aria-expanded="false" aria-controls="sx-nav" aria-label="Open menu"><span></span></button>
+    <nav class="sx-nav" id="sx-nav" aria-label="Main project pages"><a href="index.html" title="Home"><span>Home</span></a><a href="research-01.html" title="The Evolution of Artificial Intelligence"><span>Evolution of AI</span></a><a href="research-02.html" title="Types and Technologies of Artificial Intelligence"><span>Types &amp; Technologies</span></a><a href="research-03.html" title="How Artificial Intelligence Learns"><span>How AI Works</span></a><a href="research-04.html" title="Does Artificial Intelligence Truly Understand?"><span>Does AI Understand?</span></a><a href="research-05.html" title="Future Capabilities and Limits of Artificial Intelligence" aria-current="page"><span>Future &amp; Limits</span></a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <div class="hero-copy">
+      <div class="eyebrow">RESEARCH 05 · MALAK</div>
+      <h1><span class="title-accent">AI:</span> What It Can Do<span class="title-light">What It <span class="title-accent">Cannot</span> — and What Comes Next</span></h1>
+      <p>An exploration of the capabilities shaping today, the limitations that still matter, and the possibilities defining tomorrow.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">01 / Capabilities</span><span class="meta-chip">02 / Limitations</span><span class="meta-chip">03 / The Future</span>
+      </div>
+    </div>
+    <div class="hero-visual hero-paths" aria-label="Three parts of this research: capabilities, limitations and the future">
+        <a class="path-card" href="#cards" data-target="1"><span class="path-card__n">01</span><span class="path-card__t"><b>Capabilities</b><small>What AI can do today</small></span><span class="path-card__go" aria-hidden="true">&darr;</span></a>
+        <a class="path-card" href="#cards" data-target="3"><span class="path-card__n">02</span><span class="path-card__t"><b>Limitations</b><small>Where it still falls short</small></span><span class="path-card__go" aria-hidden="true">&darr;</span></a>
+        <a class="path-card" href="#cards" data-target="5"><span class="path-card__n">03</span><span class="path-card__t"><b>The future</b><small>Where it may go next</small></span><span class="path-card__go" aria-hidden="true">&darr;</span></a>
+      </div>
+    </section>
+
+  <div class="section-heading">
+    <h2>Explore the Research</h2>
+    <p>Select any card to expand its details directly below it</p>
+  </div>
+
+  <section class="cards" id="cards">
+    <article class="research-card open reveal">
+      <button class="card-toggle" aria-expanded="true">
+        <span class="card-number">01</span><span class="card-title"><strong>Introduction &amp; Methodology</strong><small>INTRODUCTION &amp; METHODOLOGY</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>Artificial intelligence is no longer merely a theoretical concept. It has become part of everyday applications, scientific research, and industry. As its use expands, understanding its actual capabilities, technical limitations, and development challenges becomes increasingly important.</p>
+        <p class="subhead">Research Methodology</p>
+        <p>This research presents and analyzes current AI applications, reviews major technical limitations and regulatory challenges, and discusses future directions while distinguishing existing developments from potential predictions.</p>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">02</span><span class="card-title"><strong>Current AI Capabilities</strong><small>CURRENT AI CAPABILITIES</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>AI systems have evolved to perform a wide range of tasks, from language processing to data analysis and pattern recognition.</p>
+        <div class="data-grid">
+          <div class="data-item"><b>Language Processing &amp; Translation</b><span>Understanding, generating, and summarizing text, and translating between languages.</span></div>
+          <div class="data-item"><b>Content Generation</b><span>Creating text, images, video, and audio.</span></div>
+          <div class="data-item"><b>Data Analysis</b><span>Discovering patterns and relationships and extracting insights.</span></div>
+          <div class="data-item"><b>Image &amp; Audio Recognition</b><span>Analyzing images and audio signals and identifying their content.</span></div>
+          <div class="data-item"><b>Programming &amp; Problem-Solving</b><span>Assisting with code writing, error analysis, and solution suggestions.</span></div>
+          <div class="data-item"><b>Scientific Research</b><span>Supporting data analysis and accelerating some stages of scientific discovery.</span></div>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">03</span><span class="card-title"><strong>Advanced Applications</strong><small>ADVANCED APPLICATIONS</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>AI capabilities are demonstrated in specialized applications that require rapid analysis of large amounts of information or interaction with the surrounding environment.</p>
+        <ul>
+          <li><strong>Medical Diagnostic Support:</strong> Assisting in the analysis of medical images and data. Examples mentioned in the research include AlphaFold, IDx-DR, and systems for detecting strokes and bleeding.</li>
+          <li><strong>Smart Robotics:</strong> Performing physical tasks and interacting with different environments.</li>
+          <li><strong>Autonomous Vehicles:</strong> Analyzing roads and the surrounding environment; Waymo is one example.</li>
+          <li><strong>Digital Assistants &amp; Agents:</strong> Carrying out digital tasks and responding to instructions.</li>
+          <li><strong>Scientific Research Systems:</strong> Supporting researchers in analyzing data and exploring relationships.</li>
+        </ul>
+        <div class="note">These examples are presented as applications and areas of use mentioned in the research. This does not mean that an AI system replaces a human specialist or operates without supervision.</div>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">04</span><span class="card-title"><strong>Technical Limitations</strong><small>TECHNICAL LIMITATIONS</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>Despite significant progress, AI systems still face limitations that affect their accuracy, reliability, and ability to handle unfamiliar situations.</p>
+        <ul>
+          <li><strong>Data Quality &amp; Bias:</strong> Errors or biases in training data may be reflected in system outputs.</li>
+          <li><strong>Hallucinations:</strong> Systems may generate convincing-sounding information that is incorrect.</li>
+          <li><strong>Generalization:</strong> Systems may struggle with new situations that differ from their training examples.</li>
+          <li><strong>Computing &amp; Energy:</strong> Training and operating some models requires substantial computing resources and energy.</li>
+          <li><strong>Context Understanding:</strong> Systems may misinterpret implied meaning or complex context.</li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">05</span><span class="card-title"><strong>Development Challenges</strong><small>DEVELOPMENT CHALLENGES</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>AI development is not limited to improving technical performance; it also involves ensuring safe and responsible use.</p>
+        <ul>
+          <li><strong>Reliability:</strong> Ensuring consistent results and reducing errors.</li>
+          <li><strong>Privacy &amp; Data Protection:</strong> Protecting information used by or generated through AI systems.</li>
+          <li><strong>Cost &amp; Computing Efficiency:</strong> Reducing the resources required for training and operation.</li>
+          <li><strong>Explainability:</strong> Making the reasons behind a system’s output clearer.</li>
+          <li><strong>Regulation &amp; Legislation:</strong> Establishing legal frameworks for the development and use of AI systems, including the European Union AI Act (EU AI Act).</li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">06</span><span class="card-title"><strong>The Future of Artificial Intelligence</strong><small>THE FUTURE OF AI</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>Current trends indicate that AI will continue to develop along several paths, although some future outcomes remain predictions.</p>
+        <ul>
+          <li><strong>Multimodal AI:</strong> Systems that work with text, images, audio, and video together.</li>
+          <li><strong>AI Agents:</strong> Systems capable of planning and carrying out sequences of digital tasks.</li>
+          <li><strong>More Autonomous Robots:</strong> Improving robots’ ability to interact with changing environments.</li>
+          <li><strong>Scientific Discovery:</strong> Using models to accelerate research and test hypotheses.</li>
+          <li><strong>Artificial General Intelligence (AGI):</strong> Its feasibility, timeline, and nature remain subjects of debate and uncertainty.</li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">07</span><span class="card-title"><strong>Assessing Developments &amp; Predictions</strong><small>ASSESSMENT: FACTS &amp; FORECASTS</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>It is important to distinguish between what has already been achieved in current applications and what may emerge as research and development continue.</p>
+        <div class="sx-scroll"><table class="comparison">
+          <thead><tr><th>Existing Developments</th><th>Predictions &amp; Future Directions</th></tr></thead>
+          <tbody>
+            <tr><td>Text, image, and audio generation; data analysis and pattern recognition.</td><td>Expanded and more integrated multimodal capabilities.</td></tr>
+            <tr><td>Specialized uses in medicine, scientific research, and robotics.</td><td>Greater autonomy for agents and robots when carrying out tasks.</td></tr>
+            <tr><td>Ongoing challenges involving accuracy, privacy, and explainability.</td><td>Improvements in reliability, efficiency, and governance frameworks.</td></tr>
+            <tr><td>Advanced systems that perform specific tasks efficiently.</td><td>The future of artificial general intelligence remains uncertain.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note">This comparison distinguishes established applications from expected directions; predictions are not presented as guaranteed outcomes.</div>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">08</span><span class="card-title"><strong>Results &amp; Recommendations</strong><small>RESULTS &amp; RECOMMENDATIONS</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>The research presents a balanced view of AI: its capabilities are broad and expanding, but it still faces technical limitations as well as ethical and regulatory challenges.</p>
+        <p class="subhead">Key Recommendations</p>
+        <ul>
+          <li>Verify AI-generated outputs rather than relying on them without review.</li>
+          <li>Improve data quality and reduce bias.</li>
+          <li>Protect privacy and personal data.</li>
+          <li>Promote transparency and system explainability.</li>
+          <li>Advance research that improves efficiency and reliability while reducing resource consumption.</li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">09</span><span class="card-title"><strong>Capabilities vs. Limitations</strong><small>CAPABILITIES VS. LIMITATIONS</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <div class="sx-scroll"><table class="comparison">
+          <thead><tr><th>Capability</th><th>Related Limitation or Challenge</th></tr></thead>
+          <tbody>
+            <tr><td>Text and content generation</td><td>May produce inaccurate or unreliable information.</td></tr>
+            <tr><td>Analyzing large datasets</td><td>Depends on data quality and may reflect bias.</td></tr>
+            <tr><td>Image and audio recognition</td><td>Performance may decline in unfamiliar or unclear situations.</td></tr>
+            <tr><td>Supporting scientific research</td><td>Results require human verification and evaluation.</td></tr>
+            <tr><td>Automated task execution</td><td>Raises reliability, safety, and privacy challenges.</td></tr>
+          </tbody>
+        </table></div>
+      </div></div></div>
+    </article>
+
+    <article class="research-card reveal">
+      <button class="card-toggle" aria-expanded="false">
+        <span class="card-number">10</span><span class="card-title"><strong>Conclusion &amp; References</strong><small>CONCLUSION &amp; REFERENCES</small></span><span class="chevron">⌄</span>
+      </button>
+      <div class="card-content"><div class="card-inner"><div class="card-body">
+        <p>Artificial intelligence is a rapidly evolving field whose importance lies in its ability to support people across many domains. However, benefiting from it requires understanding its limitations, verifying its outputs, and considering privacy, reliability, and responsible use. Its future will depend on scientific and technological progress, as well as the regulatory and social frameworks that guide that progress.</p>
+        <p class="subhead">References Cited in the Research</p>
+        <div class="references">
+          <span class="ref">Russell &amp; Norvig (2021)</span><span class="ref">Vaswani et al. (2017)</span>
+          <span class="ref">Bender et al. (2021)</span><span class="ref">AlphaFold 3 · Nature (2024)</span>
+          <span class="ref">IEA (2025)</span><span class="ref">EU AI Act</span><span class="ref">FDA</span><span class="ref">Waymo</span>
+        </div>
+        <div class="note">The research topics have been organized visually for easier reading while retaining its core themes, examples, and references.</div>
+      </div></div></div>
+    </article>
+  </section>
+</main>
+<footer class="sx-footer">
+  <div class="sx-footer__inner">
+    <div class="sx-footer__grid">
+      <div class="sx-footer__col sx-footer__logo"><a href="index.html" aria-label="AI Evolution &amp; Limits — Home"><img src="assets/img/logo.png" alt="AI Evolution &amp; Limits logo" width="210" height="140" loading="lazy"></a></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Students</h2><ul class="sx-footer__list"><li>Haneen Amr</li><li>Mariam Mohamed</li><li>Mayar Mohamed</li><li>Maram Eyhab</li><li>Malak Ayman</li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Research titles</h2><ul class="sx-footer__list"><li><span class="sx-owner">Haneen Amr</span><a class="sx-title-link" href="research-01.html">The Evolution of Artificial Intelligence</a></li><li><span class="sx-owner">Mariam Mohamed</span><a class="sx-title-link" href="research-02.html">Types and Technologies of Artificial Intelligence</a></li><li><span class="sx-owner">Mayar Mohamed</span><a class="sx-title-link" href="research-03.html">How Artificial Intelligence Learns</a></li><li><span class="sx-owner">Maram Eyhab</span><a class="sx-title-link" href="research-04.html">Does Artificial Intelligence Truly Understand?</a></li><li><span class="sx-owner">Malak Ayman</span><a class="sx-title-link" href="research-05.html">Future Capabilities and Limits of Artificial Intelligence</a></li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">Supervision</h2><ul class="sx-footer__list sx-footer__list--plain">
+        <li><span class="sx-footer__label">The teacher</span><strong class="sx-name">Tagreed Said</strong></li>
+        <li><span class="sx-footer__label">School principal</span><strong class="sx-name">Shaimaa Abdel Aziz</strong></li></ul></div>
+      <div class="sx-footer__col"><h2 class="sx-footer__title">School details</h2><ul class="sx-footer__list sx-footer__list--plain">
+        <li><span class="sx-footer__label">School name</span><strong class="sx-name">Bint El Seddik Official Language School</strong></li>
+        <li><span class="sx-footer__label">Educational administration</span><strong class="sx-name">Sheikh Zayed Educational Administration</strong></li></ul>
+        <div class="sx-ministry"><img src="assets/img/ministry-logo.png" alt="Ministry of Education and Technical Education logo" width="110" height="110" loading="lazy"></div></div>
+    </div>
+    <div class="sx-footer__bar"><span>AI Evolution &amp; Limits · A collaborative school research project</span><a href="#top-of-page" data-top>Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.card-toggle').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const card=button.closest('.research-card');
+    const isOpen=card.classList.toggle('open');
+    button.setAttribute('aria-expanded',String(isOpen));
+  });
+});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.style.animationDelay=(Math.min([...document.querySelectorAll('.reveal')].indexOf(entry.target),8)*70)+'ms';observer.unobserve(entry.target);}
+  });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/page-05.js" defer></script>
+<script src="assets/js/hero-fx.js" defer></script>
+</body>
+</html>

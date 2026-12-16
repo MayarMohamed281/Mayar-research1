@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Archive-style illustration of the 1955 Dartmouth proposal title page">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1c17"/><stop offset="1" stop-color="#17110F"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#E8CAB3" stroke-opacity=".06"/></pattern></defs>
+<rect width="1200" height="560" fill="url(#bg)"/><rect width="1200" height="560" fill="url(#grid)"/>
+<g transform="rotate(-2.2 380 290)"><rect x="150" y="50" width="460" height="470" fill="#F8F1EB"/><rect x="150" y="50" width="460" height="470" fill="none" stroke="#C5A480" stroke-opacity=".6"/>
+<g font-family="'Courier New',monospace" fill="#3a2a22" text-anchor="middle"><text x="380" y="130" font-size="15" letter-spacing="2">A PROPOSAL FOR THE</text><text x="380" y="164" font-size="21" font-weight="700" letter-spacing="1">DARTMOUTH SUMMER</text><text x="380" y="194" font-size="21" font-weight="700" letter-spacing="1">RESEARCH PROJECT ON</text><text x="380" y="224" font-size="21" font-weight="700" letter-spacing="1">ARTIFICIAL INTELLIGENCE</text>
+<path d="M270 252H490" stroke="#944B33" stroke-width="1.5"/><text x="380" y="292" font-size="14">J. McCarthy · M. L. Minsky</text><text x="380" y="316" font-size="14">N. Rochester · C. E. Shannon</text><text x="380" y="372" font-size="13" fill="#6b5546">August 31, 1955</text></g>
+<g stroke="#C5A480" stroke-opacity=".7"><path d="M200 410H560M200 432H560M200 454H500"/></g></g>
+<g font-family="Georgia,'Times New Roman',serif" fill="#E8CAB3"><text x="700" y="210" font-size="110" font-style="italic" fill="#C6907C">1956</text>
+<text x="704" y="262" font-size="26" letter-spacing="3" fill="#F8F1EB">THE SUMMER WHEN</text><text x="704" y="300" font-size="26" letter-spacing="3" fill="#F8F1EB">AI GOT ITS NAME</text>
+<path d="M704 330H1010" stroke="#944B33" stroke-width="2"/><text x="704" y="372" font-size="18" fill="#C5A480" font-family="'Courier New',monospace" letter-spacing="2">DARTMOUTH COLLEGE</text><text x="704" y="400" font-size="18" fill="#C5A480" font-family="'Courier New',monospace" letter-spacing="2">HANOVER · NEW HAMPSHIRE</text></g>
+<circle cx="1060" cy="140" r="60" fill="none" stroke="#C6907C" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/><circle cx="1060" cy="140" r="38" fill="none" stroke="#E8CAB3" stroke-opacity=".35"/>
+</svg>
